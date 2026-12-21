@@ -1,9 +1,9 @@
-# CLIPPER (v1.0.0)
+# CLIPPER (v2.0.0)
 
 AI-powered video clipping studio that turns long videos and live streams into captioned 9:16 vertical clips — **ready to post to YouTube Shorts, Instagram Reels, and TikTok**.
 
 - **Repository:** [github.com/RENAAME01/CLIPPER](https://github.com/RENAAME01/CLIPPER)
-- **Version:** `v1.0.0` (see [CHANGELOG.md](CHANGELOG.md))
+- **Version:** `v2.0.0` (see [CHANGELOG.md](CHANGELOG.md))
 - **License:** [MIT License](LICENSE) — built on [PeakCut](https://github.com/haziqahmedqasmi/PeakCut)
 
 ## Screenshots

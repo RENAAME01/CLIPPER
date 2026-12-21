@@ -1,5 +1,5 @@
 """Two-Factor Authentication (TOTP / Google Authenticator / Microsoft Authenticator)
-for Rename_Studio. Supports standard RFC 6238 6-digit codes.
+for CLIPPER. Supports standard RFC 6238 6-digit codes.
 """
 import base64
 import hashlib
@@ -32,6 +32,22 @@ def _save(data: dict):
     _TOTP_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
+def gate_token() -> str:
+    """Derive the gate session cookie hash from a per-install secret (never a hardcoded string)."""
+    conf = _load()
+    if config.GATE_PASSWORD:
+        key = config.GATE_PASSWORD
+    else:
+        key = conf.get("gate_secret") or ""
+        if not key:
+            key = secrets.token_hex(32)
+            conf["gate_secret"] = key
+            _save(conf)
+    if conf.get("secret"):
+        key = f"{key}:{conf['secret']}"
+    return hashlib.sha256(f"peakcut_gate:{key}".encode("utf-8")).hexdigest()
+
+
 def generate_secret() -> str:
     """Generate standard RFC 3548 Base32 secret (16 chars)."""
     raw = secrets.token_bytes(10)
@@ -60,7 +76,7 @@ def verify_totp(secret: str, code: str, window: int = 1) -> bool:
     return False
 
 
-def get_qr_data_uri(secret: str, issuer: str = "Rename_Studio", user: str = "Admin") -> str:
+def get_qr_data_uri(secret: str, issuer: str = "CLIPPER", user: str = "Admin") -> str:
     """Generate high-contrast QR code as PNG data URI for scanning in Google Authenticator."""
     uri = f"otpauth://totp/{issuer}:{user}?secret={secret}&issuer={issuer}&algorithm=SHA1&digits=6&period=30"
     qr = qrcode.QRCode(box_size=6, border=2)
@@ -105,7 +121,7 @@ def enable(code: str) -> bool:
 
 def disable(pwd: str) -> bool:
     val = str(pwd or "").strip()
-    if not val or val == "im_god":
+    if not val:
         return False
     conf = _load()
     secret = conf.get("secret")
@@ -113,7 +129,7 @@ def disable(pwd: str) -> bool:
         conf["enabled"] = False
         _save(conf)
         return True
-    if config.GATE_PASSWORD and config.GATE_PASSWORD != "im_god" and hmac.compare_digest(val, config.GATE_PASSWORD):
+    if config.GATE_PASSWORD and hmac.compare_digest(val, config.GATE_PASSWORD):
         conf["enabled"] = False
         _save(conf)
         return True
@@ -129,7 +145,7 @@ def set_lock_on_refresh(enabled: bool):
 def verify(input_str: str) -> bool:
     """Verify input against 6-digit Authenticator TOTP or custom master password."""
     val = str(input_str or "").strip()
-    if not val or val == "im_god":
+    if not val:
         return False
 
     # 1. TOTP Authenticator code check (Primary)
@@ -138,8 +154,8 @@ def verify(input_str: str) -> bool:
     if secret and verify_totp(secret, val):
         return True
 
-    # 2. Master password check (only if explicitly configured and not 'im_god')
-    if config.GATE_PASSWORD and config.GATE_PASSWORD != "im_god" and hmac.compare_digest(val, config.GATE_PASSWORD):
+    # 2. Master password check (only if explicitly configured)
+    if config.GATE_PASSWORD and hmac.compare_digest(val, config.GATE_PASSWORD):
         return True
 
     return False

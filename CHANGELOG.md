@@ -2,6 +2,14 @@
 
 All notable changes to **CLIPPER** are documented in this file.
 
+## [2.0.0] - 2026-12-21
+
+### Changed
+- **Full CLIPPER v2.0.0 Rebrand & Polish:** Updated branding, titles, logos, UI copy, and backend messages across `studio/` and `web/`
+- **Removed Animator Module:** Dropped `studio/animator/` and related references for a lean, focused clipping studio
+- **Updated Dependencies & Security:** Updated `requirements.txt` and refined `studio/totp.py`
+- **Highlighted Core Clipping Features in README:** Auto Edit, Auto Finds Best Moments, Auto Frames Streamer, Auto Split-Screen Cam + Screen Reel, and Frame Crop Selector
+
 ## [1.0.0] - 2026-12-21
 
 ### Changed

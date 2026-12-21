@@ -1,4 +1,4 @@
-"""Complete PeakCut Studio Remote Control via Telegram Bot.
+"""Complete CLIPPER Studio Remote Control via Telegram Bot.
 
 Interactive Confirmation Workflow:
 - Nothing starts automatically: AI creates the Plan & Clipping Options first.
@@ -214,7 +214,7 @@ def send_test(chat_id: str = None) -> dict:
         raise ValueError("Send /start to your bot in Telegram first (or paste your Chat ID below) so we know where to send the test message.")
     res = _api_call("sendMessage", token, {
         "chat_id": cid,
-        "text": "<b>Rename_Studio is linked to Telegram.</b>\n\nSend a video link or /help anytime to control the studio from here.",
+        "text": "<b>CLIPPER is linked to Telegram.</b>\n\nSend a video link or /help anytime to control the studio from here.",
         "parse_mode": "HTML",
     }, timeout=15.0)
     if not res.get("ok"):
@@ -607,7 +607,7 @@ def _execute_schedule(platform: str, job_id: str, clip_id: str, due_epoch: float
                 f"🎯 <b>Target:</b> <code>{acc_names}</code>\n"
                 f"⏰ <b>Scheduled Time:</b> <b>{time_str}</b>\n"
                 f"⏳ <b>Posting In:</b> ~{diff_h} hours {diff_m} minutes\n\n"
-                f"<i>Time aate hi Rename_Studio ise automatically publish kar dega!</i>"
+                f"<i>Time aate hi CLIPPER ise automatically publish kar dega!</i>"
             )
             markup = {
                 "inline_keyboard": [
@@ -656,7 +656,7 @@ def _handle_scheduled_posts(chat_id: int):
 def _build_settings_view() -> tuple:
     cfg = _get_user_config()
     text = (
-        f"⚙️ <b>Rename_Studio Default Settings</b>\n\n"
+        f"⚙️ <b>CLIPPER Default Settings</b>\n\n"
         f"📹 <b>Quality:</b> <code>{cfg['quality']}p</code> {'(Fast)' if cfg['quality'] == 720 else '(Full HD)'}\n"
         f"✨ <b>Mode:</b> {MODE_LABELS.get(cfg.get('caption_mode', 'both'), cfg.get('caption_mode', 'both'))}\n"
         f"💬 <b>Caption Style:</b> {STYLE_LABELS.get(cfg['style'], cfg['style'])}\n"
@@ -807,9 +807,9 @@ def _handle_start(chat_id: int):
     _set_owner_chat(str(chat_id))
     pub_url = config.PUBLIC_URL
     msg = (
-        f"👋 <b>Welcome to Tipu Bhai Studio Bot!</b>\n\n"
+        f"👋 <b>Welcome to CLIPPER Bot!</b>\n\n"
         f"Connected to: <code>{pub_url}</code>\n"
-        f"Aapka mobile ab Rename_Studio ka complete remote control hai.\n\n"
+        f"Aapka mobile ab CLIPPER ka complete remote control hai.\n\n"
         f"🛡️ <b>Safe Review Feature Active:</b>\n"
         f"Koi bhi video ya clip <b>direct start nahi hogi</b>. Pehle AI aapko <b>Plan, Script, Scene Breakdown &amp; Options</b> dikhayega. Jab aap Confirm karenge, tabhi video banegi!\n\n"
         f"<b>Commands:</b>\n"
@@ -826,7 +826,7 @@ def _handle_status(chat_id: int):
     with ctx.as_user(u):
         all_j = jobs.list_jobs()
     active = [j for j in all_j if j.get("status") in ("queued", "running", "downloading", "transcribing", "cutting")]
-    lines = ["📊 <b>Rename_Studio Server Live Status</b>\n"]
+    lines = ["📊 <b>CLIPPER Server Live Status</b>\n"]
     if active:
         lines.append(f"<b>Active Processing Jobs ({len(active)}):</b>")
         for j in active[:4]:
@@ -913,7 +913,7 @@ def _ask_gemini_agent(user_text: str) -> dict:
     model = models[0] if models else "gemini-3.1-flash-lite"
 
     system_instruction = (
-        "You are Gemini, the intelligent AI Director and Brain of Tipu Bhai Rename_Studio Telegram Bot. "
+        "You are Gemini, the intelligent AI Director and Brain of CLIPPER Telegram Bot. "
         "The user will talk to you naturally in Hindi, Hinglish, or English. "
         "Analyze the user's input and reply strictly in valid JSON matching this schema:\n"
         "{\n"
@@ -1529,7 +1529,7 @@ def _handle_callback_query(cq: dict):
                     target_accs.append(ig[0])
 
             if not target_accs:
-                send_message(f"⚠️ No connected {mode.upper()} accounts found! Check Settings in PeakCut.", chat_id=from_id)
+                send_message(f"⚠️ No connected {mode.upper()} accounts found! Check Settings in CLIPPER.", chat_id=from_id)
                 return
             job = jobs.get(jid)
             clip = next((c for c in job.get("clips", []) if c["id"] == cid), None) if job else None
