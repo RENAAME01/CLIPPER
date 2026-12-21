@@ -331,14 +331,11 @@ def create(source: dict, options: dict, enqueue=True, creator=None, kind="video"
     else:
         d, base, creator = config.user_dir(ctx.uid()) / "jobs" / jid, dict(DEFAULTS), None
     d.mkdir(parents=True)
-    if kind == "animator":
-        opts = dict(options or {})
-    else:
-        opts = {**base, **clean_options(options)}
-        if opts.get("face_box"):
-            opts["layout"] = "split_custom"
-        if opts["min_len"] >= opts["max_len"]:
-            opts["min_len"] = max(5, opts["max_len"] - 5)
+    opts = {**base, **clean_options(options)}
+    if opts.get("face_box"):
+        opts["layout"] = "split_custom"
+    if opts["min_len"] >= opts["max_len"]:
+        opts["min_len"] = max(5, opts["max_len"] - 5)
     job = {"id": jid, "user": ctx.uid(), "kind": kind, "creator": creator, "dir": str(d), "created": time.time(), "source": source,
            "options": opts, "status": "queued", "stage": "Waiting", "progress": 0.0,
            "title": source.get("name", ""), "uploader": "", "duration": 0, "clips": [], "error": None, "ai": {}}
@@ -646,10 +643,6 @@ def _run_job(job):
     notes = []
     usage.set_context(job["creator"], job["title"] or src.get("name"))
     if is_canceled(job["id"]):
-        return
-    if job.get("kind") == "animator":
-        from .animator import generator
-        generator.run_job(job)
         return
     resuming = bool(job.pop("resume", False)) and (d / "words.json").is_file()
     if resuming:   # after a restart: keep the transcript parts, clips and AI answers already made, and carry on

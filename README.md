@@ -15,9 +15,13 @@ AI-powered video clipping studio that turns long videos and live streams into ca
 ## Features
 
 - **AI Clip Detection** — Paste a YouTube, Twitch, or Kick link (or upload a video) and CLIPPER transcribes the audio, detects high-retention moments, writes hooks/titles, and renders 9:16 vertical clips with word-by-word captions
+- **Auto Edit** — Automatically cuts, trims, formats to 9:16 vertical, adds hooks/titles, and burns synced word-by-word captions ready to post
+- **Auto Finds Best Moments** — AI reads the transcript alongside audio loudness and activity signals to automatically pick the most viral, high-retention moments
+- **Auto Frames Streamer** — Smart vertical framing automatically keeps the streamer/speaker cleanly centered in the 9:16 frame
+- **Auto Split-Screen Cam + Screen Reel** — Automatically splits the streamer's facecam and gameplay/screen into a complete, ready-to-post vertical reel
+- **Frame Crop Selector** — Built-in manual frame crop tool to lock and fine-tune custom facecam and screen regions per video or creator
 - **Live Stream Clipping** — Records active streams into a rolling buffer and clips highlights in real time using loudness, chat activity, and transcript signals
 - **Dubbing Module** (`studio/dub.py`) — Multi-language audio dubbing workflow
-- **2D / 3D Animator Pipeline** (`studio/animator/`) — Built-in style-driven story generation and audio mixing tools
 - **Telegram Bot Controller** (`studio/telegram_bot.py`) — Control clipping jobs and get notifications remotely from Telegram
 - **Zero Login / Local-First** — Opens straight into the dashboard with no sign-in, sign-up, or lock screen (while keeping all API key settings and plugin connectors active)
 - **Multi-Provider AI** — Supports Gemini, OpenAI, Grok (xAI), Groq, OpenRouter, Claude, Ollama (local), or any OpenAI-compatible API
@@ -41,8 +45,7 @@ CLIPPER/
 │   ├── media.py            # yt-dlp downloading, probing & audio tools
 │   ├── dub.py              # Dubbing module
 │   ├── totp.py             # TOTP 2FA authentication
-│   ├── telegram_bot.py     # Remote Telegram bot controller
-│   └── animator/           # 2D/3D animation generator & style sheets
+│   └── telegram_bot.py     # Remote Telegram bot controller
 ├── web/
 │   ├── landing.html        # Public landing page
 │   ├── index.html          # Main studio dashboard

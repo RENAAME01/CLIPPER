@@ -1,9 +1,9 @@
-"""Complete PeakCut Studio & 2D/3D Animator Remote Control via Telegram Bot.
+"""Complete PeakCut Studio Remote Control via Telegram Bot.
 
 Interactive Confirmation Workflow:
-- Nothing starts automatically: AI creates the Plan, Script, Style & Options first.
-- The user reviews the full Script, Narration, Visual Plan, and Configuration on Telegram.
-- The user can adjust any parameter, regenerate the script, or tap [CONFIRM & START].
+- Nothing starts automatically: AI creates the Plan & Clipping Options first.
+- The user reviews the configuration on Telegram.
+- The user can adjust any parameter or tap [CONFIRM & START].
 - Once confirmed, background rendering starts and final MP4 videos are delivered directly to Telegram
   with 1-click publishing buttons to YouTube Shorts and Instagram Reels.
 """
@@ -43,8 +43,6 @@ DEFAULT_USER_CONFIG = {
 
 # Storage for pending plans awaiting user review & confirmation
 _VIDEO_PLANS: dict = {}      # ref -> dict (url, title, options)
-_ANIMATOR_PLANS: dict = {}   # ref -> dict (topic, style, voice, language, script_data)
-_AWAITING_PROMPT_USERS: set = set()
 _AWAITING_SCHEDULE_TIME: dict = {}  # chat_id -> {"platform": str, "job_id": str, "clip_id": str}
 _AWAITING_CUSTOM_TITLE: dict = {}   # chat_id -> ref
 _AWAITING_CLIP_HOOK: dict = {}      # chat_id -> {"jid": str, "cid": str}
@@ -69,24 +67,32 @@ def _save_settings(data: dict):
 
 
 def _get_token() -> str:
+    if not config.ACCOUNTS:
+        try:
+            u = auth.local_user().id
+            with ctx.as_user(u):
+                tok = (accounts.settings().get("telegram_token") or "").strip()
+                if tok:
+                    return tok
+        except Exception:
+            pass
     token = config.env("TELEGRAM_BOT_TOKEN") or config.env("PEAKCUT_TELEGRAM_TOKEN")
-    if token:
-        return token.strip()
-    if config.ACCOUNTS:
-        return ""
-    try:
-        u = auth.local_user().id
-        with ctx.as_user(u):
-            s = accounts.settings()
-            return (s.get("telegram_token") or "").strip()
-    except Exception:
-        return ""
+    return token.strip() if token else ""
 
 
 def _get_owner_chat() -> str:
     s = _load_settings()
     if s.get("owner_chat"):
         return str(s["owner_chat"])
+    if not config.ACCOUNTS:
+        try:
+            u = auth.local_user().id
+            with ctx.as_user(u):
+                cid = (accounts.settings().get("telegram_chat") or "").strip()
+                if cid:
+                    return cid
+        except Exception:
+            pass
     env_c = config.env("TELEGRAM_CHAT_ID")
     return str(env_c).strip() if env_c else ""
 
@@ -95,6 +101,126 @@ def _set_owner_chat(chat_id: str):
     s = _load_settings()
     s["owner_chat"] = str(chat_id)
     _save_settings(s)
+
+
+def _token_source() -> str:
+    if not config.ACCOUNTS:
+        try:
+            u = auth.local_user().id
+            with ctx.as_user(u):
+                if (accounts.settings().get("telegram_token") or "").strip():
+                    return "gui"
+        except Exception:
+            pass
+    if config.env("TELEGRAM_BOT_TOKEN") or config.env("PEAKCUT_TELEGRAM_TOKEN"):
+        return "env"
+    return ""
+
+
+def _mask_token(token: str) -> str:
+    token = (token or "").strip()
+    if not token:
+        return ""
+    if len(token) <= 12:
+        return token[:3] + "..." + token[-2:]
+    return f"{token[:6]}...{token[-4:]}"
+
+
+def verify_token(token: str) -> dict:
+    """Validate a Telegram bot token against getMe and return bot metadata."""
+    token = (token or "").strip()
+    if not token or ":" not in token:
+        raise ValueError("That doesn't look like a Telegram bot token. Copy the full token from @BotFather (e.g. 123456:ABC...).")
+    res = _api_call("getMe", token, timeout=15.0)
+    if not res.get("ok") or not isinstance(res.get("result"), dict):
+        desc = res.get("description") or "Telegram rejected that token."
+        raise ValueError(f"Telegram could not verify that token: {desc}")
+    bot = res["result"]
+    return {
+        "ok": True,
+        "id": bot.get("id"),
+        "username": bot.get("username") or "",
+        "first_name": bot.get("first_name") or "Telegram Bot",
+    }
+
+
+def public_status() -> dict:
+    """Safe status for the dashboard UI — never returns the raw bot token."""
+    token = _get_token()
+    s = _load_settings()
+    return {
+        "ready": bool(token),
+        "running": bool(_running),
+        "source": _token_source(),
+        "token_hint": _mask_token(token),
+        "chat_id": _get_owner_chat(),
+        "bot_username": s.get("bot_username") or "",
+        "bot_name": s.get("bot_name") or "",
+        "config": _get_user_config(),
+    }
+
+
+def save_gui_config(token: str = None, chat_id: str = None) -> dict:
+    """Verify and save Telegram credentials locally (inside gitignored data/)."""
+    global _last_update_id
+    s = _load_settings()
+    token_changed = False
+    if token is not None and str(token).strip() != "":
+        clean_tok = str(token).strip()
+        info = verify_token(clean_tok)
+        u = auth.local_user().id
+        with ctx.as_user(u):
+            accounts.save_settings({"telegram_token": clean_tok})
+        s["bot_username"] = info["username"]
+        s["bot_name"] = info["first_name"]
+        token_changed = True
+    if chat_id is not None:
+        clean_chat = str(chat_id).strip()
+        s["owner_chat"] = clean_chat
+        u = auth.local_user().id
+        with ctx.as_user(u):
+            accounts.save_settings({"telegram_chat": clean_chat})
+    _save_settings(s)
+    if token_changed:
+        _last_update_id = 0
+    ctx.bump()
+    return public_status()
+
+
+def disconnect() -> dict:
+    """Remove locally saved Telegram credentials from data/ (does not edit .env)."""
+    global _last_update_id
+    if not config.ACCOUNTS:
+        u = auth.local_user().id
+        with ctx.as_user(u):
+            accounts.save_settings({"telegram_token": "", "telegram_chat": ""}, allow_clear_secrets=True)
+    s = _load_settings()
+    s["owner_chat"] = ""
+    s["bot_username"] = ""
+    s["bot_name"] = ""
+    _save_settings(s)
+    _last_update_id = 0
+    ctx.bump()
+    return public_status()
+
+
+def send_test(chat_id: str = None) -> dict:
+    """Send a test message to verify the Telegram link end-to-end."""
+    token = _get_token()
+    if not token:
+        raise ValueError("Save your Telegram bot token first.")
+    cid = (str(chat_id).strip() if chat_id is not None else "") or _get_owner_chat()
+    if not cid:
+        raise ValueError("Send /start to your bot in Telegram first (or paste your Chat ID below) so we know where to send the test message.")
+    res = _api_call("sendMessage", token, {
+        "chat_id": cid,
+        "text": "<b>Rename_Studio is linked to Telegram.</b>\n\nSend a video link or /help anytime to control the studio from here.",
+        "parse_mode": "HTML",
+    }, timeout=15.0)
+    if not res.get("ok"):
+        desc = res.get("description") or "Could not deliver the message."
+        raise ValueError(f"Telegram send failed: {desc}")
+    return {"ok": True, "chat_id": cid}
 
 
 def _get_user_config() -> dict:
@@ -246,20 +372,12 @@ POST_LABELS = {
     "none": "📁 Manual (Don't auto-post, send MP4 to Telegram only)",
 }
 
-ANIMATOR_STYLES = {
-    "inside-out": "🎭 Inside Out 2D (Kinetic Characters)",
-    "deep-dive": "🌌 3D Deep Dive (Zack D Films 3D)",
-    "night-file": "🌑 Night File 3D (Dark Mystery)",
-    "stick-story": "✏️ Stick Story (Clean Minimalist)",
-}
-
-
 def _main_menu_keyboard() -> dict:
     return {
         "keyboard": [
             [{"text": "📊 Status"}, {"text": "📁 Recent Clips"}],
-            [{"text": "⏰ Scheduled Posts"}, {"text": "🎬 2D/3D Shorts"}],
-            [{"text": "⚙️ Settings"}, {"text": "ℹ️ Help"}],
+            [{"text": "⏰ Scheduled Posts"}, {"text": "⚙️ Settings"}],
+            [{"text": "ℹ️ Help"}],
         ],
         "resize_keyboard": True,
         "persistent": True,
@@ -642,68 +760,6 @@ def _build_video_plan_view(ref: str) -> tuple:
     return text, markup
 
 
-# ------------------------------------------------------------- Animator Script & Plan View
-def _build_animator_plan_view(ref: str) -> tuple:
-    plan = _ANIMATOR_PLANS.get(ref)
-    if not plan:
-        return "⚠️ Session expired. Please type /animate <topic> again.", None
-
-    topic = plan["topic"]
-    style_id = plan["style"]
-    style_label = ANIMATOR_STYLES.get(style_id, style_id)
-    voice_label = "Puck (Hindi AI 🇮🇳)" if plan["voice"] == "puck" else "Kokoro (English AI 🇬🇧)"
-    script_data = plan.get("script_data") or {}
-
-    title = script_data.get("title") or topic
-    lines = script_data.get("lines", [])
-
-    lines_preview = []
-    visuals_preview = []
-    for i, l in enumerate(lines[:6]):
-        spoken = l.get("spoken") or l.get("text") or ""
-        note = l.get("note") or l.get("visual") or ""
-        lines_preview.append(f"<b>{i+1}.</b> {spoken}")
-        if note:
-            visuals_preview.append(f"• <i>Scene {i+1}:</i> {note[:70]}")
-
-    script_text = "\n".join(lines_preview) if lines_preview else "Script generation in progress..."
-    visuals_text = "\n".join(visuals_preview[:4]) if visuals_preview else "AI visual scene timeline"
-
-    duration_val = plan.get("duration", 60)
-
-    text = (
-        f"🎬 <b>2D/3D Animated Short Plan & Script</b>\n\n"
-        f"📌 <b>Title:</b> <b>{title}</b>\n"
-        f"📝 <b>Topic:</b> <i>{topic}</i>\n"
-        f"🎭 <b>Visual Style:</b> {style_label}\n"
-        f"🎙️ <b>AI Voice:</b> {voice_label}\n"
-        f"⏱ <b>Target Duration:</b> <b>{duration_val}s</b> (~{len(lines)*4}s audio, {len(lines)} animated cuts)\n\n"
-        f"📜 <b>Generated Script & Narration:</b>\n{script_text}\n\n"
-        f"🎨 <b>Visual Scene Plan:</b>\n{visuals_text}\n\n"
-        f"👉 <i>Yeh plan aur script review karein. Duration, Style ya Voice badal sakte hain, ya direct CONFIRM dabayein:</i>"
-    )
-
-    markup = {
-        "inline_keyboard": [
-            [
-                {"text": "✅ CONFIRM & RENDER VIDEO 🚀", "callback_data": f"anm_confirm:{ref}"},
-            ],
-            [
-                {"text": f"⏱ Duration: {duration_val}s ▾", "callback_data": f"anm_pick_dur:{ref}"},
-                {"text": "🔄 Regenerate", "callback_data": f"anm_regen:{ref}"},
-            ],
-            [
-                {"text": "🎭 Change Style ▾", "callback_data": f"anm_pick_style:{ref}"},
-                {"text": "🎙️ Change Voice ▾", "callback_data": f"anm_pick_voice:{ref}"},
-            ],
-            [
-                {"text": "❌ Cancel", "callback_data": f"anm_cancel:{ref}"},
-            ],
-        ]
-    }
-    return text, markup
-
-
 # ------------------------------------------------------------- Clip Ready Hook
 def on_clip_finished(job, clip):
     """Automatically called whenever any clip finishes rendering. Dispatched in a background thread so the rendering pipeline is never blocked."""
@@ -758,7 +814,6 @@ def _handle_start(chat_id: int):
         f"Koi bhi video ya clip <b>direct start nahi hogi</b>. Pehle AI aapko <b>Plan, Script, Scene Breakdown &amp; Options</b> dikhayega. Jab aap Confirm karenge, tabhi video banegi!\n\n"
         f"<b>Commands:</b>\n"
         f"• 🔗 <b>Paste any video link</b> (YouTube / Twitch / Kick) ➡️ Review Clipping Strategy &amp; Options ➡️ Confirm!\n"
-        f"• 🎬 <b>2D/3D Shorts</b> ➡️ AI script aur scenes plan banayega ➡️ Review &amp; Confirm ➡️ Render!\n"
         f"• ⚙️ <b>Settings</b> ➡️ Default settings customize karein\n"
         f"• 📊 <b>Status</b> ➡️ PC live rendering progress\n"
         f"• 📁 <b>Recent Clips</b> ➡️ Pichli clips dekhein aur publish karein"
@@ -862,7 +917,7 @@ def _ask_gemini_agent(user_text: str) -> dict:
         "The user will talk to you naturally in Hindi, Hinglish, or English. "
         "Analyze the user's input and reply strictly in valid JSON matching this schema:\n"
         "{\n"
-        '  "intent": "create_clipping_job" | "create_animator_video" | "check_status" | "recent_clips" | "view_scheduled" | "schedule_post" | "chat",\n'
+        '  "intent": "create_clipping_job" | "check_status" | "recent_clips" | "view_scheduled" | "schedule_post" | "chat",\n'
         '  "reply_text": "Friendly conversational Hinglish reply confirming what you did or answering user questions",\n'
         '  "clip_params": {\n'
         '    "url": "full url string or null",\n'
@@ -881,13 +936,7 @@ def _ask_gemini_agent(user_text: str) -> dict:
         '    "clip_id": "clip01 or null",\n'
         '    "platform": "both" | "youtube" | "instagram",\n'
         '    "time_str": "string e.g. tomorrow 6pm or in 2 hours or null"\n'
-        '  },\n'
-        '  "animator_params": {\n'
-        '    "topic": "topic for 2D/3D video or null",\n'
-        '    "style": "inside-out" | "deep-dive" | "night-file" | "stick-story",\n'
-        '    "voice": "puck" | "heart",\n'
-        '    "language": "hi" | "en"\n'
-        "  }\n"
+        '  }\n'
         "}\n\n"
         "Rules:\n"
         "- If user gives a video link or asks for clips: intent='create_clipping_job'.\n"
@@ -900,7 +949,6 @@ def _ask_gemini_agent(user_text: str) -> dict:
         "- If user says 'without facecam' or 'bina facecam': layout='blur'.\n"
         "- If user says 'facecam' or 'streamer split' or 'split screen': layout='split_auto'.\n"
         "- If user mentions facecam corner: layout='split_tr' (top right), 'split_tl' (top left), 'split_br' (bottom right), or 'split_bl' (bottom left).\n"
-        "- If user asks to create an animated/2D/3D video: intent='create_animator_video'.\n"
         "- If user asks for server status: intent='check_status'.\n"
         "- If user asks for previous clips: intent='recent_clips'.\n"
         "- If user asks to schedule a video, set upload time, or upload at a specific time: intent='schedule_post'.\n"
@@ -939,7 +987,6 @@ def _handle_gemini_interaction(chat_id: int, user_text: str):
     intent = res.get("intent", "chat")
     reply_text = res.get("reply_text") or ""
     clip_p = res.get("clip_params") or {}
-    anm_p = res.get("animator_params") or {}
 
     # Extract URL either from Gemini or regex fallback
     target_url = clip_p.get("url")
@@ -975,12 +1022,6 @@ def _handle_gemini_interaction(chat_id: int, user_text: str):
         if clip_p.get("static_caption"):
             opts["static_caption"] = bool(clip_p["static_caption"])
         _handle_url(chat_id, target_url, custom_opts=opts)
-
-    elif intent == "create_animator_video" and anm_p.get("topic"):
-        if reply_text:
-            send_message(f"🤖 <b>Gemini AI:</b>\n{reply_text}", chat_id=str(chat_id))
-        topic = anm_p["topic"]
-        _handle_animator_prompt(chat_id, topic)
 
     elif intent == "check_status":
         if reply_text:
@@ -1033,62 +1074,7 @@ def _handle_gemini_interaction(chat_id: int, user_text: str):
         send_message(f"🤖 <b>Gemini AI:</b>\n\n{reply_text}", chat_id=str(chat_id))
 
 
-# ------------------------------------------------------------- 2D/3D Animator Plan Generator
-def _handle_animator_prompt(chat_id: int, prompt: str = ""):
-    if not prompt:
-        _AWAITING_PROMPT_USERS.add(chat_id)
-        msg = (
-            f"🎬 <b>2D/3D Animated Short Creator</b>\n\n"
-            f"Apna video topic ya script idea yahan chat mein likhein:\n"
-            f"(Example: <i>Bermuda Triangle ka mysterious rahasya</i> ya <i>Why humans dream</i>)\n\n"
-            f"<i>Direct start nahi hoga — pehle AI complete Script aur Scenes plan generate karega review ke liye.</i>"
-        )
-        send_message(msg, chat_id=str(chat_id))
-        return
-
-    _AWAITING_PROMPT_USERS.discard(chat_id)
-    ref = hex(abs(hash(prompt + str(time.time()))) & 0xFFFFFFFF)[2:]
-    style = "inside-out"
-    voice = "puck"
-    lang = "hi"
-    duration = 60
-
-    status_msg = send_message(
-        f"🧠 <b>Generating Video Plan & Script with Gemini AI...</b>\n\n"
-        f"📝 Topic: <i>{prompt}</i>\n"
-        f"🎭 Style: <b>Inside Out 2D</b>\n"
-        f"⏱ Duration: <b>60s</b> (Standard Short)\n"
-        f"🎙️ Voice: <b>Puck (Hindi AI)</b>\n\n"
-        f"Script aur scene timeline taiyar ho rahi hai, ek pal rukiye...",
-        chat_id=str(chat_id)
-    )
-    status_mid = status_msg.get("result", {}).get("message_id")
-
-    def _generate_script_async():
-        try:
-            from .animator import generator
-            script_data = generator.generate_script_prompt(prompt, style, lang, duration=duration)
-            _ANIMATOR_PLANS[ref] = {
-                "topic": prompt,
-                "style": style,
-                "voice": voice,
-                "language": lang,
-                "duration": duration,
-                "script_data": script_data,
-            }
-            text, markup = _build_animator_plan_view(ref)
-            if status_mid:
-                edit_message(str(chat_id), status_mid, text, markup)
-            else:
-                send_message(text, reply_markup=markup, chat_id=str(chat_id))
-        except Exception as e:
-            err = f"❌ Error generating script: {e}"
-            if status_mid:
-                edit_message(str(chat_id), status_mid, err)
-            else:
-                send_message(err, chat_id=str(chat_id))
-
-    threading.Thread(target=_generate_script_async, daemon=True).start()
+# ------------------------------------------------------------- Clipping Plan Generator
 
 
 # ------------------------------------------------------------- Callback Queries
@@ -1524,142 +1510,6 @@ def _handle_callback_query(cq: dict):
         except Exception as e:
             edit_message(from_id, mid, f"❌ Failed to start job: {e}")
 
-    # ========================== Animator Plan & Script Callbacks ==========================
-    elif data.startswith("anm_regen:"):
-        ref = data.split(":", 1)[1]
-        plan = _ANIMATOR_PLANS.get(ref)
-        if not plan:
-            edit_message(from_id, mid, "⚠️ Session expired.")
-            return
-        topic = plan["topic"]
-        style = plan["style"]
-        lang = plan["language"]
-        edit_message(from_id, mid, "🔄 <b>Regenerating fresh script & angles with Gemini AI...</b>")
-
-        def _regen_async():
-            try:
-                from .animator import generator
-                new_script = generator.generate_script_prompt(topic, style, lang, duration=plan.get("duration", 60))
-                plan["script_data"] = new_script
-                t, m = _build_animator_plan_view(ref)
-                edit_message(from_id, mid, t, m)
-            except Exception as e:
-                edit_message(from_id, mid, f"❌ Error regenerating: {e}")
-
-        threading.Thread(target=_regen_async, daemon=True).start()
-
-    elif data.startswith("anm_pick_style:"):
-        ref = data.split(":", 1)[1]
-        m = {
-            "inline_keyboard": [
-                [{"text": "🎭 Inside Out 2D", "callback_data": f"anm_set_style:inside-out:{ref}"}],
-                [{"text": "🌌 3D Deep Dive", "callback_data": f"anm_set_style:deep-dive:{ref}"}],
-                [{"text": "🌑 Night File 3D", "callback_data": f"anm_set_style:night-file:{ref}"}],
-                [{"text": "✏️ Stick Story", "callback_data": f"anm_set_style:stick-story:{ref}"}],
-                [{"text": "⬅️ Back to Script", "callback_data": f"anm_back:{ref}"}],
-            ]
-        }
-        edit_message(from_id, mid, "🎭 <b>Choose 2D/3D Animation Visual Style:</b>", m)
-
-    elif data.startswith("anm_set_style:"):
-        _, st, ref = data.split(":")
-        plan = _ANIMATOR_PLANS.get(ref)
-        if plan:
-            plan["style"] = st
-            t, m = _build_animator_plan_view(ref)
-            edit_message(from_id, mid, t, m)
-
-    elif data.startswith("anm_pick_voice:"):
-        ref = data.split(":", 1)[1]
-        m = {
-            "inline_keyboard": [
-                [{"text": "🇮🇳 Hindi / Hinglish (Puck AI)", "callback_data": f"anm_set_voice:puck:hi:{ref}"}],
-                [{"text": "🇬🇧 English US (Kokoro AI)", "callback_data": f"anm_set_voice:heart:en-us:{ref}"}],
-                [{"text": "⬅️ Back to Script", "callback_data": f"anm_back:{ref}"}],
-            ]
-        }
-        edit_message(from_id, mid, "🎙️ <b>Choose AI Voice & Language:</b>", m)
-
-    elif data.startswith("anm_set_voice:"):
-        _, vc, lang, ref = data.split(":")
-        plan = _ANIMATOR_PLANS.get(ref)
-        if plan:
-            plan["voice"] = vc
-            plan["language"] = lang
-            t, m = _build_animator_plan_view(ref)
-            edit_message(from_id, mid, t, m)
-
-    elif data.startswith("anm_pick_dur:"):
-        ref = data.split(":", 1)[1]
-        m = {
-            "inline_keyboard": [
-                [{"text": "⚡ 30s (Fast Hook Short)", "callback_data": f"anm_set_dur:30:{ref}"}],
-                [{"text": "⏱️ 60s (Standard Short / Reel)", "callback_data": f"anm_set_dur:60:{ref}"}],
-                [{"text": "📖 90s (Deep Explainer)", "callback_data": f"anm_set_dur:90:{ref}"}],
-                [{"text": "🎬 120s / 2 Min (Full Detailed Story)", "callback_data": f"anm_set_dur:120:{ref}"}],
-                [{"text": "⬅️ Back to Script", "callback_data": f"anm_back:{ref}"}],
-            ]
-        }
-        edit_message(from_id, mid, "⏱ <b>Choose Target Video Duration:</b>", m)
-
-    elif data.startswith("anm_set_dur:"):
-        _, dur_str, ref = data.split(":")
-        plan = _ANIMATOR_PLANS.get(ref)
-        if plan:
-            dur_int = int(dur_str)
-            plan["duration"] = dur_int
-            edit_message(from_id, mid, f"⏱ <b>Updating script & scenes for {dur_int}s duration with Gemini AI...</b>")
-
-            def _regen_dur():
-                try:
-                    from .animator import generator
-                    sd = generator.generate_script_prompt(plan["topic"], plan["style"], plan["language"], duration=dur_int)
-                    plan["script_data"] = sd
-                    t, m = _build_animator_plan_view(ref)
-                    edit_message(from_id, mid, t, m)
-                except Exception as e:
-                    edit_message(from_id, mid, f"❌ Error updating script: {e}")
-
-            threading.Thread(target=_regen_dur, daemon=True).start()
-
-    elif data.startswith("anm_back:"):
-        ref = data.split(":", 1)[1]
-        t, m = _build_animator_plan_view(ref)
-        edit_message(from_id, mid, t, m)
-
-    elif data.startswith("anm_cancel:"):
-        ref = data.split(":", 1)[1]
-        _ANIMATOR_PLANS.pop(ref, None)
-        edit_message(from_id, mid, "❌ Animated video creation cancelled.")
-
-    elif data.startswith("anm_confirm:"):
-        ref = data.split(":", 1)[1]
-        plan = _ANIMATOR_PLANS.pop(ref, None)
-        if not plan:
-            send_message("⚠️ Session expired. Please type /animate <topic> again.", chat_id=from_id)
-            return
-
-        topic = plan["topic"]
-        style = plan["style"]
-        voice = plan["voice"]
-        lang = plan["language"]
-        dur = plan.get("duration", 60)
-        script_data = plan.get("script_data")
-
-        edit_message(from_id, mid, f"🚀 <b>Script Approved! Rendering 2D/3D Video ({dur}s)...</b>\n\n📝 Topic: <i>{topic}</i>\n🎭 Style: <b>{style}</b>\n⏱ Duration: <b>{dur}s</b>\n🎙️ Voice: <b>{voice} ({lang})</b>\n\nVideo complete hote hi direct aapke Telegram par deliver ho jayegi!")
-
-        def _bg_anm():
-            try:
-                u = auth.local_user().id
-                with ctx.as_user(u):
-                    opts = {"topic": topic, "style": style, "voice": voice, "language": lang, "duration": dur, "script_text": script_data}
-                    job = jobs.create({"type": "animator", "name": f"Short: {topic[:30]}"}, opts, enqueue=False, kind="animator")
-                    jobs.enqueue(job)
-            except Exception as e:
-                send_message(f"❌ Error rendering short: {e}", chat_id=from_id)
-
-        threading.Thread(target=_bg_anm, daemon=True).start()
-
     # ========================== Publish Callbacks ==========================
     elif data.startswith("post_yt:") or data.startswith("post_ig:") or data.startswith("post_both:"):
         mode = "both" if data.startswith("post_both:") else ("youtube" if data.startswith("post_yt:") else "instagram")
@@ -1949,13 +1799,6 @@ def _poll_updates():
                     _handle_scheduled_posts(chat_id)
                 elif text in ("/settings", "⚙️ Settings"):
                     _handle_settings_menu(chat_id)
-                elif text in ("🎬 2D/3D Shorts",):
-                    _handle_animator_prompt(chat_id, "")
-                elif text.startswith("/animate"):
-                    prompt = text[8:].strip()
-                    _handle_animator_prompt(chat_id, prompt)
-                elif chat_id in _AWAITING_PROMPT_USERS:
-                    _handle_animator_prompt(chat_id, text)
                 elif chat_id in _AWAITING_CUSTOM_TITLE:
                     ref = _AWAITING_CUSTOM_TITLE.pop(chat_id)
                     plan = _VIDEO_PLANS.get(ref)

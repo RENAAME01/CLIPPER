@@ -251,7 +251,7 @@ def settings() -> dict:
     return dict(_settings_mem[u])
 
 
-def save_settings(patch: dict) -> dict:
+def save_settings(patch: dict, allow_clear_secrets: bool = False) -> dict:
     with _lock:
         s = settings()
         for k, v in patch.items():
@@ -265,7 +265,7 @@ def save_settings(patch: dict) -> dict:
                 v = str(v).strip()[:300]
                 if k == "discord_webhook" and v and not v.startswith("https://discord.com/api/webhooks/"):
                     raise ValueError("That doesn't look like a Discord webhook link.")
-                if k in SECRET_KEYS and v == "":
+                if k in SECRET_KEYS and v == "" and not allow_clear_secrets:
                     continue  # blank means "keep what is saved"
             s[k] = v
         _write("settings.json", s)

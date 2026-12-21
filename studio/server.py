@@ -796,48 +796,6 @@ def create_from_link(body: dict = Body(...)):
     return jobs.public(job)
 
 
-@app.get("/api/animator/styles")
-def animator_styles():
-    from .animator import generator
-    return generator.get_styles_list()
-
-
-@app.post("/api/animator/generate")
-def animator_generate(body: dict = Body(...)):
-    _need_verified()
-    _quota()
-    _throttle("animator:" + ctx.uid(), 20, 600)
-    topic = str(body.get("topic") or "").strip()[:300]
-    if not topic and not body.get("script_text"):
-        raise HTTPException(400, "Please enter a topic or script idea for the video.")
-    style = str(body.get("style") or "inside-out").strip()
-    from .animator import generator
-    if style not in generator.STYLES:
-        style = "inside-out"
-    voice = str(body.get("voice") or "puck").strip()
-    language = str(body.get("language") or "hi").strip()
-    duration = int(body.get("duration") or 60)
-    if duration not in (30, 60, 90, 120):
-        duration = 60
-    script_text = body.get("script_text")
-
-    with _create_lock:
-        _job_slots()
-        job = jobs.create(
-            source={"type": "animator", "name": topic or "2D/3D Short"},
-            options={
-                "topic": topic,
-                "style": style,
-                "voice": voice,
-                "language": language,
-                "duration": duration,
-                "script_text": script_text,
-            },
-            kind="animator",
-        )
-    return jobs.public(job)
-
-
 @app.post("/api/upload")
 def create_from_file(file: UploadFile = File(...), options: str = Form("{}"), creator: str = Form("")):
     _need_verified()
@@ -1702,6 +1660,45 @@ def apps_put(request: Request, body: dict = Body(...)):
         return accounts.save_app(str(body.get("platform", "")), body.get("client_id"), body.get("client_secret"))
     except ValueError as e:
         raise HTTPException(400, str(e))
+
+
+@app.get("/api/telegram")
+def telegram_get(request: Request):
+    _admin(request)
+    from . import telegram_bot
+    return telegram_bot.public_status()
+
+
+@app.put("/api/telegram")
+def telegram_put(request: Request, body: dict = Body(...)):
+    _admin(request)
+    from . import telegram_bot
+    token = body.get("token") if "token" in body else None
+    chat_id = body.get("chat_id") if "chat_id" in body else None
+    try:
+        status = telegram_bot.save_gui_config(token=token, chat_id=chat_id)
+        telegram_bot.start()
+        return status
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/telegram/test")
+def telegram_test(request: Request, body: dict = Body(default={})):
+    _admin(request)
+    _throttle("tgtest:" + ctx.uid(), 10, 600)
+    from . import telegram_bot
+    try:
+        return telegram_bot.send_test(body.get("chat_id"))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.delete("/api/telegram")
+def telegram_delete(request: Request):
+    _admin(request)
+    from . import telegram_bot
+    return telegram_bot.disconnect()
 
 
 @app.post("/api/posts")

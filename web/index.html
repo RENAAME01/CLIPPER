@@ -118,7 +118,7 @@
 html,body{height:100%;min-height:100dvh}
 body{margin:0;background:var(--frame);color:var(--text);font:14px/1.5 "Geist","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 h1,h2,h3,h4,p{margin:0}
-h1,h2,h3,h4,.topbar h1,.card>h2,.card-head h2,.hero h2,.set-sec h2,.dlg h2,.lock-card h2,.hook,.anim-title,.style-name,.tile b,.kpi b,.stat b,.plan b,.ai-big,.ai-stats b,.chprev b,.chan .who b,.apptx>b,.pop-head h3,.pop.menu .who2 b,.ntoast b,.nt b,.job-head h3,.sinfo h3,.said div:last-child {
+h1,h2,h3,h4,.topbar h1,.card>h2,.card-head h2,.hero h2,.set-sec h2,.dlg h2,.hook,.anim-title,.style-name,.tile b,.kpi b,.stat b,.plan b,.ai-big,.ai-stats b,.chprev b,.chan .who b,.apptx>b,.pop-head h3,.pop.menu .who2 b,.ntoast b,.nt b,.job-head h3,.sinfo h3,.said div:last-child {
   color: var(--head);
 }
 button,input,select,textarea{font:inherit;color:inherit}
@@ -1007,31 +1007,6 @@ dialog[open]{animation:fadein .16s ease}
   .mnav-item.on svg{color:var(--brand)}
   .mnav-item:active{background:rgba(255,255,255,0.06)}
 }
-/* 2D/3D Animator styles */
-.anim-composer{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:24px;display:flex;flex-direction:column;gap:18px}
-.anim-title{font-size:18px;font-weight:700;color:var(--head);display:flex;align-items:center;gap:10px}
-.anim-sub{font-size:13px;color:var(--dim);margin-top:-8px;line-height:1.4}
-.anim-prompt{display:flex;flex-direction:column;gap:8px}
-.anim-textarea{width:100%;height:84px;padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;font:inherit;font-size:14px;line-height:1.45;resize:vertical;outline:none;background:var(--bg-card);color:var(--text);transition:border-color .15s}
-.anim-textarea:focus{border-color:var(--brand)}
-.anim-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.anim-pill{border:1px solid var(--line);background:var(--muted);color:var(--dim);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s}
-.anim-pill:hover{background:var(--brand-soft);color:var(--brand-deep);border-color:var(--brand-soft)}
-.style-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:12px}
-.style-card{border:1.5px solid var(--line-2);border-radius:12px;padding:14px;background:var(--bg-card);color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:all .15s;text-align:left;position:relative}
-.style-card:hover{border-color:var(--brand);background:var(--muted)}
-.style-card.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand)}
-.style-badge{align-self:flex-start;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--muted);color:var(--dim);text-transform:uppercase}
-.style-card.on .style-badge{background:var(--brand);color:#fff}
-.style-name{font-size:14px;font-weight:700;color:var(--head);display:flex;align-items:center;gap:6px}
-.style-desc{font-size:12px;color:var(--dim);line-height:1.35}
-.style-type{font-size:11px;font-weight:600;color:var(--faint);margin-top:auto}
-.anim-controls{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end;border-top:1px solid var(--line);padding-top:18px}
-.anim-grp{display:flex;flex-direction:column;gap:6px}
-.anim-grp label{font-size:12px;font-weight:600;color:var(--dim)}
-.anim-select{padding:8px 12px;border:1px solid var(--line-2);border-radius:8px;font:inherit;font-size:13px;background:var(--bg-card);color:var(--text);outline:none;cursor:pointer}
-.anim-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
-
 /* Facecam Manual Cropper */
 .facecam-dlg{border:0;border-radius:16px;padding:0;max-width:860px;width:95vw;background:var(--card,#1c1e22);color:var(--ink,#fff);box-shadow:0 24px 64px rgba(0,0,0,.6);overflow:hidden}
 .facecam-dlg::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
@@ -1059,22 +1034,6 @@ dialog[open]{animation:fadein .16s ease}
 .fcam-time-display{font-size:12px;color:var(--dim,rgba(255,255,255,.8));font-variant-numeric:tabular-nums}
 .fcam-time-display b{color:var(--brand,#f97316)}
 .fcam-slider{width:100%;height:6px;accent-color:var(--brand,#f97316);cursor:pointer;border-radius:4px}
-.lock-dlg{border:1px solid var(--line,rgba(255,255,255,.15));border-radius:18px;background:var(--bg-card,#18181b);color:var(--fg,#f4f4f5);padding:0;box-shadow:0 25px 50px -12px rgba(0,0,0,.85);max-width:400px;width:92vw;margin:auto}
-.lock-dlg::backdrop{background:rgba(9,9,11,.92);backdrop-filter:blur(8px)}
-.lock-card{padding:32px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.lock-icon-wrap{width:56px;height:56px;border-radius:50%;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.3);display:flex;align-items:center;justify-content:center;color:var(--brand,#f97316)}
-.lock-card h2{font-size:20px;font-weight:700;margin:0;color:#fff}
-.lock-card p{font-size:13px;color:var(--dim,#a1a1aa);margin:0;line-height:1.5}
-.lock-form{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:6px}
-.lock-input{width:100%;box-sizing:border-box;text-align:center;font-size:20px;letter-spacing:4px;font-weight:700;padding:12px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--line,rgba(255,255,255,.2));color:#fff;outline:none;font-family:inherit}
-.lock-input:focus{border-color:var(--brand,#f97316);box-shadow:0 0 0 3px rgba(249,115,22,.2)}
-.lock-input.err{border-color:var(--bad,#ef4444);animation:shake .3s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.totp-dlg{border:1px solid var(--line,rgba(255,255,255,.15));border-radius:18px;background:var(--bg-card,#18181b);color:var(--fg,#f4f4f5);padding:24px;max-width:460px;width:92vw;margin:auto}
-.totp-dlg::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
-.totp-qr-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px;padding:16px;margin:12px 0}
-.totp-qr{width:180px;height:180px;border-radius:8px;background:#fff;padding:8px}
-.totp-secret-key{font-family:monospace;font-size:14px;font-weight:700;letter-spacing:2px;color:var(--brand,#f97316);user-select:all;background:rgba(0,0,0,.4);padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.1)}
 </style>
 </head>
 <body>
@@ -1102,21 +1061,6 @@ dialog[open]{animation:fadein .16s ease}
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Bottom Navigation"></nav>
 <dialog id="clipdlg"></dialog>
 <dialog id="facecamdlg" class="facecam-dlg"></dialog>
-<dialog id="lockdlg" class="lock-dlg">
-  <div class="lock-card">
-    <div class="lock-icon-wrap">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-    </div>
-    <h2>Rename_Studio Locked</h2>
-    <p>Enter the 6-digit code from your Authenticator app to unlock.</p>
-    <form class="lock-form" id="lockform" onsubmit="return false;">
-      <input type="text" id="lockinput" class="lock-input" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code" autofocus>
-      <div id="lockerr" style="color:var(--bad,#ef4444);font-size:12px;min-height:16px;"></div>
-      <button class="btn primary" id="lockbtn" style="width:100%;justify-content:center;padding:12px;font-size:14px;font-weight:600;">Unlock Studio</button>
-    </form>
-  </div>
-</dialog>
-<dialog id="totpdlg" class="totp-dlg"></dialog>
 <dialog id="formdlg"></dialog>
 <input type="file" id="file" accept="video/*" multiple hidden>
 <div id="toasts" role="status" aria-live="polite"></div>
@@ -1538,7 +1482,6 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
   put($("#nav"), nav("overview", navIc("home", "overview"), "Home") +
     nav("library", navIc("film", "library"), "All videos", (() => { const w = S.jobs.filter(j => ["queued", "running"].includes(j.status)).length;
       return w ? `<span class="working" title="${w} working now"><i></i>${w} working</span>` : S.jobs.length ? `<span class="count">${S.jobs.length}</span>` : ""; })()) +
-    nav("animator", navIc("sparkle", "animator"), "2D/3D Shorts") +
     `<h4><span>Creators</span></h4>` +
     S.creators.map(c => nav("c:" + c.id, cav(c), c.name,
       c.live_job ? `<span class="sb-tag rec" title="Recording now"><i></i>Rec</span>`
@@ -1554,8 +1497,7 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
       <button class="icon-btn bell" data-act="bell" title="Notifications" aria-label="Notifications${S.status.unread ? `, ${S.status.unread} new` : ""}" aria-haspopup="dialog">${ic("bell")}${S.status.unread ? `<span class="dotn">${S.status.unread > 9 ? "9+" : S.status.unread}</span>` : ""}</button></div>` : ""));
   const c = creator();
   const recording = S.creators.filter(x => x.live_job).length;
-  let title = {overview:"Home", library:"All videos", animator:"2D/3D Shorts", settings:"Settings", usage:"AI usage"}[S.view] || "", sub = "", act = "";
-  if (S.view === "animator") sub = "Code-driven 1080x1920 vertical shorts with Gemini Puck Hindi AI narration and animated canvas/3D.";
+  let title = {overview:"Home", library:"All videos", settings:"Settings", usage:"AI usage"}[S.view] || "", sub = "", act = "";
   if (S.view === "usage") sub = "What the AI has been used for.";
   if (S.view === "overview") sub = `${greeting()}. ${S.creators.length} creator${S.creators.length === 1 ? "" : "s"}${recording ? `, ${recording} recording now` : ""}.`;
   if (S.view === "library") sub = "Every video and recording, across all creators.";
@@ -1594,13 +1536,12 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
     mNav.innerHTML =
       mi("overview", navIc("home", "overview"), "Home") +
       mi("library", navIc("film", "library"), "Videos") +
-      mi("animator", navIc("sparkle", "animator"), "Shorts") +
       mi("settings", ic("cog"), "Settings") +
       `<button class="mnav-item" data-act="menu" aria-label="Open menu">${ic("menu")}<span>Menu</span></button>`;
   }
 }
 
-const ROUTES = {overview: "", library: "videos", animator: "animator", settings: "settings", usage: "usage"};
+const ROUTES = {overview: "", library: "videos", settings: "settings", usage: "usage"};
 function pathFor(v, tab) {
   if (v.startsWith("c:")) return `/app/creators/${encodeURIComponent(v.slice(2))}${tab && tab !== "clips" ? "/" + tab : ""}`;
   if (v === "settings") return "/app/settings" + (tab ? "/" + tab : "");
@@ -1632,7 +1573,6 @@ function go(v, tab, fromHistory) {
       <p>Paste a link or drop in videos. You get captioned shorts back.</p><div id="add"></div></section>` : "";
   if (v === "overview") view.innerHTML = `<div id="ov"></div>`;
   else if (v === "library") view.innerHTML = `<div id="add"></div><div id="jobs"></div>`;
-  else if (v === "animator") { view.innerHTML = `<div id="animator"></div><div id="jobs"></div>`; drawAnimator(); }
   else if (v === "settings") view.innerHTML = `<div id="sform"></div>`;
   else if (v === "usage") { view.innerHTML = `<div id="usage"></div>`; loadUsage(); }
   else view.innerHTML = `<div id="stream"></div><div id="cbody"></div>`;   // the live player stays put across tabs: no restart, no rebuffer
@@ -2391,27 +2331,14 @@ function drawJobs() {
   const root = $("#jobs"); if (!root) return;
   const cid = creatorId();
   let list = cid ? S.jobs.filter(j => j.creator === cid)
-           : S.view === "animator" ? S.jobs.filter(j => j.kind === "animator")
            : S.jobs;
   const liveBox = $("#live");
   if (liveBox) { const lj = list.find(j => j.status === "live");
     if (!liveBox.querySelector(".pick.open")) put(liveBox, lj ? liveHtml(lj) : "");  // don't redraw under an open menu
     list = list.filter(j => j.status !== "live"); }
-  if (S.view === "animator" && list.length) {
-    let ah = $("#anim_header");
-    if (!ah) {
-      ah = document.createElement("div");
-      ah.id = "anim_header";
-      ah.style.cssText = "display:flex;align-items:center;justify-content:space-between;margin:32px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);";
-      root.parentNode.insertBefore(ah, root);
-    }
-    ah.innerHTML = `<h2 style="font-size:18px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px;">${ic("sparkle")} Generated 2D & 3D Shorts (${list.length})</h2><span style="font-size:13px;color:var(--dim)">Preview, download, or post to YouTube & Instagram</span>`;
-  } else {
-    $("#anim_header")?.remove();
-  }
   if (!list.length) {
     root.querySelectorAll("section").forEach(e => e.remove());
-    if (!$(".empty", root)) root.innerHTML = `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>${cid ? "No clips for this creator yet" : S.view === "animator" ? "No 2D/3D Shorts generated yet" : "No videos yet"}</b>${cid ? "Start recording their stream, or paste a link to one of their videos above." : S.view === "animator" ? "Type a topic above, choose your style and voice, and generate your first vertical short!" : "Paste a link above and the studio will find the best moments and turn them into clips."}</div>`;
+    if (!$(".empty", root)) root.innerHTML = `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>${cid ? "No clips for this creator yet" : "No videos yet"}</b>${cid ? "Start recording their stream, or paste a link to one of their videos above." : "Paste a link above and the studio will find the best moments and turn them into clips."}</div>`;
     return;
   }
   $(".empty", root)?.remove();
@@ -2423,86 +2350,6 @@ function drawJobs() {
     if (root.children[i] !== el) root.insertBefore(el, root.children[i] || null);
     put(el, jobHtml(j));
   });
-}
-
-const ANIMATOR_STYLES = [
-  { id: "inside-out", name: "Inside Out 2D", desc: "Punchy flat cartoon anatomy, dynamic badges & science myths", badge: "Fast 2D", icon: "zap", best: "Everyday facts & myths" },
-  { id: "deep-dive", name: "Deep Dive 3D", desc: "Zack D. Films 3D anatomy, sunlit sets & glowing X-ray journeys", badge: "Popular 3D", icon: "bulb", best: "Science & medical explainers" },
-  { id: "night-file", name: "Night File 3D", desc: "Moody dark 3D rooms, single-source light & glowing red subject", badge: "Horror / Crime", icon: "eye", best: "Unsolved mysteries & crime" },
-  { id: "stick-story", name: "Stick Story", desc: "Minimalist expressive stick figures with big acting eyes & step cards", badge: "Survival 2D", icon: "shield", best: "Survival & emergency guides" },
-  { id: "paper-atlas", name: "Paper Atlas", desc: "Vintage textured cut-paper maps, crimson routes & wax seal stamps", badge: "History / Maps", icon: "film", best: "Historical events & battles" },
-  { id: "tall-tale", name: "Tall Tale 3D", desc: "2D cartoon characters in a continuous sunny 3D stylized town world", badge: "Comedy Stories", icon: "chat", best: "Funny real stories & scams" }
-];
-
-let S_ANIM = {
-  style: "inside-out",
-  voice: "puck",
-  language: "hi",
-  duration: 60
-};
-
-function drawAnimator() {
-  const box = $("#animator"); if (!box) return;
-  box.innerHTML = `
-    <div class="anim-composer">
-      <div class="anim-title">${ic("sparkle")} AI 2D & 3D Shorts Generator</div>
-      <div class="anim-sub">Code-driven 1080x1920 vertical shorts. Powered by Canvas 2D & Three.js 3D WebGL, Google Gemini Puck Hindi narration, Faster-Whisper word alignment, and FFmpeg encoding.</div>
-      
-      <div class="anim-prompt">
-        <textarea id="anim_topic" class="anim-textarea" placeholder="Enter a topic or 'What if' question (e.g., 'What happens if you never sleep for 7 days?', 'Mysterious lights of Bhangarh Fort', 'Survival tips in quicksand')..."></textarea>
-        <div class="anim-pills">
-          <span style="font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase">Quick Ideas:</span>
-          <button type="button" class="anim-pill" data-act="animtopic" data-t="What happens if you swallow gum?">🍬 Swallowing Gum Myth</button>
-          <button type="button" class="anim-pill" data-act="animtopic" data-t="What happens if you never sleep for 7 days?">🧠 7 Days No Sleep</button>
-          <button type="button" class="anim-pill" data-act="animtopic" data-t="The mysterious curse of Bhangarh Fort">👻 Bhangarh Fort Mystery</button>
-          <button type="button" class="anim-pill" data-act="animtopic" data-t="What to do if you fall into quicksand?">⏳ Quicksand Survival</button>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
-        <div style="font-size:13px;font-weight:700;color:var(--brand-ink)">Choose Visual Style</div>
-        <div class="style-grid">
-          ${ANIMATOR_STYLES.map(s => `
-            <div class="style-card ${S_ANIM.style === s.id ? "on" : ""}" data-act="animstyle" data-s="${s.id}">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <span class="style-badge">${s.badge}</span>
-                <span style="color:var(--brand)">${ic(s.icon || "bulb")}</span>
-              </div>
-              <div class="style-name">${esc(s.name)}</div>
-              <div class="style-desc">${esc(s.desc)}</div>
-              <div class="style-type">Best for: ${esc(s.best)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="anim-controls">
-        <div class="anim-grp">
-          <label for="anim_voice">AI Voice & Language</label>
-          <select id="anim_voice" class="anim-select">
-            <option value="puck" ${S_ANIM.voice === "puck" ? "selected" : ""}>🎙️ Hindi / Hinglish (Gemini Puck AI - Indian Storyteller)</option>
-            <option value="kokoro" ${S_ANIM.voice === "kokoro" ? "selected" : ""}>🎙️ English (Kokoro Explainer Voice)</option>
-          </select>
-        </div>
-
-        <div class="anim-grp">
-          <label for="anim_duration">Target Duration / Length</label>
-          <select id="anim_duration" class="anim-select">
-            <option value="30" ${S_ANIM.duration === 30 ? "selected" : ""}>⚡ 30s (Fast Hook Short)</option>
-            <option value="60" ${(!S_ANIM.duration || S_ANIM.duration === 60) ? "selected" : ""}>⏱️ 60s (Standard YouTube Short / Reel)</option>
-            <option value="90" ${S_ANIM.duration === 90 ? "selected" : ""}>📖 90s (Deep Explainer)</option>
-            <option value="120" ${S_ANIM.duration === 120 ? "selected" : ""}>🎬 120s / 2 Min (Full Detailed Story)</option>
-          </select>
-        </div>
-
-        <div class="anim-actions">
-          <button type="button" class="btn primary lg" id="animGenBtn" data-act="animsubmit" style="font-size:14px;padding:10px 24px">
-            ${ic("sparkle")} ⚡ Generate 2D/3D Short
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
 }
 
 /* ============================================================ creator pages */
@@ -2695,7 +2542,7 @@ function drawUsage() {
 const setTabs = () => [
   ...(S.status.user?.is_admin ? [["ai", "AI", "bolt", "Your AI service, model and key"]] : []),
   ...(S.status.accounts === false ? [] : [["profile", "Profile", "user", "Your name, email and how you sign in"],
-                                          ["security", "Security", "lock", "Password, 2FA and signing out"]]),
+                                          ["security", "Security", "lock", "Password and signing out"]]),
   ["apps", "Connected apps", "plug", "Where your clips get posted"],
   ...(S.status.user?.is_admin ? [["storage", "Storage", "folder", "Where videos and clips are kept"]] : [])];
 function aiHints() {
@@ -2745,29 +2592,8 @@ async function drawSettings() {
           ${joined ? `<div><dt>Member since</dt><dd>${joined}</dd></div>` : ""}</dl>
         ${me.google ? `<p class="sub">Your name and picture come from your Google account.</p>` : ""}</section>`;
     }
-    if (tab === "security") {
-      const tConf = S.status.totp || {enabled: false, lock_on_refresh: true};
-      body.innerHTML = `<section class="set-sec"><h2>Two-Factor Authentication (2FA)</h2>
-          <p class="help">Secure Rename_Studio using Google Authenticator, Microsoft Authenticator, or Authy. You can also require code verification every time the page is refreshed.</p>
-          <div class="ai-state" style="margin-bottom:16px;">
-            ${tConf.enabled
-              ? `<span class="pill ok">${ic("check")}Active</span><span class="sub">Authenticator app protection is turned ON.</span>`
-              : `<span class="pill warn">Not set up</span><span class="sub">Protect your studio with a 6-digit Authenticator code.</span>`}
-          </div>
-          <div style="display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--line,rgba(255,255,255,.1));padding:16px;border-radius:12px;">
-            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;user-select:none;">
-              <input type="checkbox" id="chk_lock_refresh" ${tConf.lock_on_refresh ? "checked" : ""} data-act="togglerefreshlock" style="width:18px;height:18px;margin-top:2px;accent-color:var(--brand,#f97316);">
-              <span><b style="color:#fff;display:block;margin-bottom:2px;">Lock on every page refresh</b><span style="color:var(--dim);">Har baar page refresh karne par Authenticator code ya password maangega.</span></span>
-            </label>
-            <div class="row" style="margin-top:4px;">
-              ${tConf.enabled
-                ? `<button class="btn danger" data-act="disabletotp">${ic("trash")}Disable Authenticator 2FA</button>`
-                : `<button class="btn primary" data-act="opentotp">${ic("lock")}Set up Authenticator App</button>`}
-            </div>
-          </div>
-        </section>
-        ${S.status.accounts !== false && me ? `
-          <section class="set-sec"><h2>Password</h2><p class="help">${me.has_password ? "Change the password you use to sign in. Other devices are signed out when you do." : me.google ? "You sign in with Google. You can also set a password, to sign in with your email." : ""}</p>
+    if (tab === "security" && S.status.accounts !== false && me) {
+      body.innerHTML = `<section class="set-sec"><h2>Password</h2><p class="help">${me.has_password ? "Change the password you use to sign in. Other devices are signed out when you do." : me.google ? "You sign in with Google. You can also set a password, to sign in with your email." : ""}</p>
               <div class="fields narrow">${me.has_password ? `<label class="f">Current password<input id="pw_cur" type="password" autocomplete="current-password"></label>` : ""}
                 <label class="f">${me.has_password ? "New password" : "Password"}<input id="pw_new" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label></div>
               <div class="row" style="margin-top:14px"><button class="btn primary" data-act="pwsave">${me.has_password ? "Change password" : "Set password"}</button>
@@ -2775,12 +2601,7 @@ async function drawSettings() {
             <section class="set-sec"><h2>Sessions</h2><p class="help">Sign out of Rename_Studio on this device. Changing your password signs out every other device too.</p>
               <button class="btn" data-act="logout">${ic("signout")}Sign out</button></section>
             <section class="set-sec"><h2 style="color:var(--bad)">Delete account</h2><p class="help">Removes your account and everything in it for good: creators, recordings, videos, clips and history.</p>
-              <button class="btn danger" data-act="delaccount">${ic("trash")}Delete my account</button></section>
-        ` : `
-          <section class="set-sec"><h2>Security Status</h2>
-            <p class="help">Rename_Studio is protected with Google Authenticator. Only your 6-digit one-time code can unlock the studio.</p>
-          </section>
-        `}`;
+              <button class="btn danger" data-act="delaccount">${ic("trash")}Delete my account</button></section>`;
     }
     if (tab === "storage") {
       const s = S.stor = await api("/api/storage");
@@ -2811,6 +2632,34 @@ async function drawSettings() {
       const tt = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.86.13v-3.5a6.37 6.37 0 0 0-.86-.05A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.3 6.3 0 0 0 1.81-4.43V8.73a8.2 8.2 0 0 0 4.77 1.52V6.8a4.85 4.85 0 0 1-1-.11z"/></svg>';
       const ok = S.status.connect || {}, admin = me.is_admin;
       const setup = admin ? await api("/api/apps").catch(() => null) : null;
+      const tg = admin ? await api("/api/telegram").catch(() => null) : null;
+      const tgLogo = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M21.94 4.3a1.25 1.25 0 0 0-1.3-.2L2.7 11.2a1.2 1.2 0 0 0 .06 2.25l4.4 1.48 1.65 5.14a1 1 0 0 0 1.66.41l2.58-2.46 4.65 3.43a1.25 1.25 0 0 0 1.96-.75l2.6-15.16a1.25 1.25 0 0 0-.32-1.24zM9.2 14.3l8.6-5.35-6.85 6.82-.3 3.1-1.45-4.57z"/></svg>';
+      const tgOpen = S.setupOpen === "telegram";
+      const tgStatus = tg?.ready
+        ? `<div class="applist"><div><span class="pill ok">Connected</span><b>${esc(tg.bot_username ? "@" + tg.bot_username : (tg.bot_name || "Telegram Bot"))}</b><span class="sub">${tg.chat_id ? "Chat ID: " + esc(tg.chat_id) : "Send /start to your bot to link chat"}${tg.source === "env" ? " · from .env" : ""}</span></div></div>`
+        : "";
+      const tgAct = admin ? `<button class="btn sm ${tg?.ready ? "ghost" : "primary"}" data-act="appsetup" data-p="telegram">${ic("cog")}${tg?.ready ? "Manage" : "Connect"}</button>` : `<span class="pill">Admin only</span>`;
+      const tgPanel = tgOpen && tg ? `<div class="appsetup">
+          <p class="sub">Control Rename_Studio directly from Telegram: send video links, pick frames &amp; captions, and get finished clips straight in chat.</p>
+          <ol>
+            <li>Open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> in Telegram and send <b>/newbot</b>.</li>
+            <li>Copy the <b>Bot token</b> it gives you and paste it below.</li>
+            <li>Open your new bot in Telegram and tap <b>Start</b> (or paste your numeric Chat ID below).</li>
+            <li>Click <b>Verify &amp; Save</b>, then tap <b>Send test</b> to confirm it works.</li>
+          </ol>
+          <div class="fields">
+            <label class="f">Bot token<input id="tg_token" type="password" placeholder="${tg.ready ? "Saved: " + esc(tg.token_hint) + ". Paste a new one to replace it" : "123456789:ABCdef..."}" autocomplete="off" spellcheck="false"></label>
+            <label class="f">Chat ID (optional)<input id="tg_chat" value="${esc(tg.chat_id || "")}" placeholder="Auto-filled when you send /start to your bot" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <p class="sub">Stored privately on this machine inside <code>data/</code> (ignored by Git). Your token is never uploaded to GitHub or returned to the browser.${tg.source === "env" ? " Currently loaded from <code>.env</code>; saving a token here overrides it." : ""}</p>
+          <div class="row">
+            <button class="btn primary" data-act="tgsave">Verify &amp; Save</button>
+            ${tg.ready ? `<button class="btn" data-act="tgtest">Send test</button>` : ""}
+            ${tg.ready && tg.source === "gui" ? `<button class="btn danger" data-act="tgdisconnect">Disconnect</button>` : ""}
+            <button class="btn ghost" data-act="appsetup" data-p="">Close</button>
+          </div></div>` : "";
+      const tgCard = `<div class="appcard"><span class="applogo" style="background:#229ED9">${tgLogo}</span>
+          <div class="apptx"><b>Telegram Bot</b><span>Send video links, edit captions &amp; frames, and receive clips directly in Telegram.</span>${tgStatus}</div><div class="appact">${tgAct}</div>${tgPanel}</div>`;
       const GUIDE = {
         youtube: ["https://console.cloud.google.com/apis/credentials", "Google Cloud",
           ["Create a project and turn on <b>YouTube Data API v3</b>.", "Create an <b>OAuth client ID</b> of type <b>Web application</b>.",
@@ -2846,6 +2695,7 @@ async function drawSettings() {
           ${card("youtube", "YouTube", yt, "#FF0000", "Post clips to your channel as Shorts.")}
           ${card("instagram", "Instagram", ig, "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", "Post clips as Reels. Needs a Creator or Business account.")}
           ${card("tiktok", "TikTok", tt, "#000", "Post clips straight to your TikTok.")}
+          ${tgCard}
         </div></section>`;
     }
   } catch (e) { body.innerHTML = `<div class="set-load">${esc(e.message)}</div>`; }
@@ -3457,7 +3307,6 @@ $("#facecamdlg")?.addEventListener("click", async e => {
 function render() {
   drawShell(); drawJobs(); drawStream(); drawSelBar();
   if (S.view === "overview") drawOverview();
-  if (S.view === "animator" && $("#animator") && (!$("#anim_topic") || document.activeElement !== $("#anim_topic"))) drawAnimator();
   if ($("#clog")) drawLog();
   if (D.jid) drawClipDlg(false);
 }
@@ -3546,117 +3395,6 @@ document.addEventListener("change", async e => {
   saveCreator(true);
 });
 
-/* ============================================================ 2FA & refresh lock */
-let _studioUnlocked = false;
-
-function checkStudioLock() {
-  // Local-first mode: no login/signup/lock gate.
-  if (S.status?.accounts === false) return false;
-  const t = S.status?.totp;
-  if (t && (t.enabled || t.lock_on_refresh)) {
-    if (!_studioUnlocked) {
-      showLockScreen();
-      return true;
-    }
-  }
-  return false;
-}
-
-function showLockScreen() {
-  const dlg = $("#lockdlg");
-  if (!dlg) return;
-  const input = $("#lockinput");
-  const err = $("#lockerr");
-  if (err) err.textContent = "";
-  if (input) {
-    input.value = "";
-    input.classList.remove("err");
-  }
-  if (!dlg.open) {
-    try { dlg.showModal(); } catch { dlg.setAttribute("open", ""); }
-  }
-  setTimeout(() => input?.focus(), 80);
-}
-
-async function submitStudioUnlock() {
-  const input = $("#lockinput");
-  const err = $("#lockerr");
-  const btn = $("#lockbtn");
-  const val = (input?.value || "").trim();
-  if (!val) {
-    if (err) err.textContent = "Please enter your 6-digit Authenticator code.";
-    input?.focus();
-    return;
-  }
-  if (btn) btn.disabled = true;
-  if (err) err.textContent = "";
-  try {
-    const res = await fetch("/api/gate", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({code: val, password: val})
-    });
-    if (res.ok) {
-      _studioUnlocked = true;
-      $("#lockdlg")?.close();
-      toast("Studio unlocked", "ok");
-    } else {
-      let msg = "Incorrect Authenticator code.";
-      try {
-        const d = await res.json();
-        if (d?.detail) msg = d.detail;
-      } catch {}
-      throw new Error(msg);
-    }
-  } catch (e) {
-    if (err) err.textContent = e.message || "Incorrect Authenticator code.";
-    if (input) {
-      input.classList.add("err");
-      input.select();
-      setTimeout(() => input.classList.remove("err"), 500);
-    }
-  } finally {
-    if (btn) btn.disabled = false;
-  }
-}
-
-async function openTotpDialog() {
-  const dlg = $("#totpdlg");
-  if (!dlg) return;
-  dlg.innerHTML = `<div style="text-align:center;padding:28px;color:var(--dim);">Loading Authenticator setup…</div>`;
-  dlg.showModal();
-  try {
-    const data = await api("/api/auth/totp");
-    dlg.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-        <h2 style="margin:0;font-size:18px;font-weight:700;">Set up Authenticator App</h2>
-        <button class="icon-btn" data-act="closetotpdlg" aria-label="Close">${ic("close")}</button>
-      </div>
-      <p style="font-size:13px;color:var(--dim);margin:0 0 14px;line-height:1.4;">
-        Scan this QR code using <b>Google Authenticator</b>, <b>Microsoft Authenticator</b>, or <b>Authy</b>:
-      </p>
-      <div class="totp-qr-wrap">
-        <img class="totp-qr" src="${data.qr_uri}" alt="Authenticator QR Code">
-        <div style="font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600;">Or enter this code manually:</div>
-        <div class="totp-secret-key" id="totp_manual_key">${data.secret}</div>
-      </div>
-      <div style="margin-top:14px;">
-        <label class="f" style="display:flex;flex-direction:column;gap:6px;">
-          <span style="font-size:13px;font-weight:600;">Enter the 6-digit code shown in your app to confirm:</span>
-          <input type="text" id="totp_test_code" class="lock-input" style="font-size:18px;letter-spacing:6px;max-width:240px;margin:auto;" placeholder="123456" maxlength="6" autocomplete="off" autofocus>
-        </label>
-      </div>
-      <div class="row" style="margin-top:20px;justify-content:flex-end;gap:10px;">
-        <button class="btn" data-act="closetotpdlg">Cancel</button>
-        <button class="btn primary" data-act="activatetotp">Verify & Enable</button>
-      </div>
-    `;
-    setTimeout(() => $("#totp_test_code")?.focus(), 80);
-  } catch (err) {
-    dlg.innerHTML = `<div style="padding:24px;text-align:center;color:var(--bad);">${esc(err.message)}<div style="margin-top:14px;"><button class="btn" data-act="closetotpdlg">Close</button></div></div>`;
-  }
-}
-
 function toggleTheme() {
   const cur = document.documentElement.dataset.theme === "light" ? "light" : "dark";
   const next = cur === "light" ? "dark" : "light";
@@ -3673,42 +3411,6 @@ document.addEventListener("click", async e => {
   try {
     if (a === "toggletheme") return toggleTheme();
     if (a === "go") { closePops(); return go(d.v, d.tab); }
-    if (a === "animstyle") {
-      S_ANIM.style = d.s;
-      return drawAnimator();
-    }
-    if (a === "animtopic") {
-      const inp = $("#anim_topic");
-      if (inp) { inp.value = d.t; inp.focus(); }
-      return;
-    }
-    if (a === "animsubmit") {
-      const topic = ($("#anim_topic")?.value || "").trim();
-      if (!topic) return toast("Please type a topic or question for your short video.", "bad");
-      const voice = $("#anim_voice")?.value || "puck";
-      const language = voice === "puck" ? "hi" : "en";
-      const duration = Number($("#anim_duration")?.value || 60);
-      S_ANIM.duration = duration;
-      b.disabled = true;
-      try {
-        toast("Initiating 2D/3D short generation...", "ok");
-        await send("/api/animator/generate", {
-          topic,
-          style: S_ANIM.style || "inside-out",
-          voice,
-          language,
-          duration
-        }, "POST");
-        if ($("#anim_topic")) $("#anim_topic").value = "";
-        await tick();
-        toast("Short is now being animated and rendered in background!", "ok");
-      } catch (err) {
-        toast(err.message, "bad");
-      } finally {
-        b.disabled = false;
-      }
-      return;
-    }
     if (a === "aimodels") {
       b.disabled = true;
       try {
@@ -3908,6 +3610,31 @@ document.addEventListener("click", async e => {
       await send("/api/apps", {platform: d.p, client_id: $("#app_id").value, client_secret: $("#app_secret").value}, "PUT");
       S.setupOpen = ""; S.status = await api("/api/status"); toast("Saved. People can connect now.", "ok"); return drawSettings();
     }
+    if (a === "tgsave") {
+      const token = ($("#tg_token")?.value || "").trim();
+      const chat_id = ($("#tg_chat")?.value || "").trim();
+      b.disabled = true;
+      try {
+        const res = await send("/api/telegram", {token, chat_id}, "PUT");
+        toast(res.bot_username ? `Telegram linked: @${res.bot_username}` : "Telegram settings saved", "ok");
+        return drawSettings();
+      } finally { b.disabled = false; }
+    }
+    if (a === "tgtest") {
+      const chat_id = ($("#tg_chat")?.value || "").trim();
+      b.disabled = true;
+      try {
+        await send("/api/telegram/test", {chat_id}, "POST");
+        return toast("Test message sent to Telegram!", "ok");
+      } finally { b.disabled = false; }
+    }
+    if (a === "tgdisconnect") {
+      if (!await ask("Disconnect Telegram?", "This removes your saved Telegram bot token and Chat ID from this computer.", "Disconnect", true)) return;
+      await send("/api/telegram", null, "DELETE");
+      S.setupOpen = "";
+      toast("Telegram disconnected", "ok");
+      return drawSettings();
+    }
     if (a === "bell") return openBell();
     if (a === "feedback") return openFeedback("bug");
     if (a === "report") return openFeedback("bug", d.ctx);
@@ -3986,64 +3713,14 @@ document.addEventListener("click", async e => {
       await send("/api/posts", {job:D.jid, clip:D.cid, accounts:accs, now:a === "postnow"});
       toast(a === "postnow" ? "Posting now" : "Added to the queue", "ok"); return tick();
     }
-    if (a === "opentotp") return openTotpDialog();
-    if (a === "closetotpdlg") return $("#totpdlg")?.close();
-    if (a === "activatetotp") {
-      const code = ($("#totp_test_code")?.value || "").trim();
-      if (!code || code.length !== 6) return toast("Enter the 6-digit code from your authenticator app", "bad");
-      b.disabled = true;
-      try {
-        const res = await send("/api/auth/totp/enable", {code});
-        if (res && res.ok) {
-          $("#totpdlg")?.close();
-          _studioUnlocked = true;
-          S.status = await api("/api/status");
-          toast("Authenticator 2FA is now activated! 🔒", "ok");
-          return drawSettings();
-        }
-      } catch (e) {
-        toast(e.message || "Incorrect code. Check your phone's clock and try again.", "bad");
-      } finally {
-        b.disabled = false;
-      }
-      return;
-    }
-    if (a === "disabletotp") {
-      const pwd = prompt("Enter your master password or current Authenticator code to disable 2FA:");
-      if (!pwd) return;
-      try {
-        await send("/api/auth/totp/disable", {password: pwd});
-        S.status = await api("/api/status");
-        toast("2FA disabled.", "ok");
-        return drawSettings();
-      } catch (e) {
-        toast(e.message || "Failed to disable", "bad");
-      }
-      return;
-    }
-    if (a === "togglerefreshlock") {
-      const chk = $("#chk_lock_refresh");
-      if (chk) {
-        await send("/api/auth/totp/toggle_refresh_lock", {enabled: chk.checked});
-        if (S.status?.totp) S.status.totp.lock_on_refresh = chk.checked;
-        toast(chk.checked ? "Lock on refresh is ON (Har refresh pe password maangega)" : "Lock on refresh is OFF", "ok");
-      }
-      return;
-    }
   } catch (err) { b.disabled = false; toast(err.message, "bad"); }
 });
-
-$("#lockdlg")?.addEventListener("cancel", e => e.preventDefault());
-$("#lockbtn")?.addEventListener("click", submitStudioUnlock);
-$("#lockform")?.addEventListener("submit", e => { e.preventDefault(); submitStudioUnlock(); });
-$("#lockinput")?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitStudioUnlock(); } });
 
 $("#collapseBtn").innerHTML = ic("sidebar"); $("#menuBtn").innerHTML = ic("menu");
 try { if (localStorage.getItem("mini")) $("#app").classList.add("mini"); } catch {}
 $("#main").addEventListener("scroll", () => $(".topbar").classList.toggle("stuck", $("#main").scrollTop > 4), {passive:true});
 (async () => {
   try { S.status = await api("/api/status"); } catch {}
-  checkStudioLock();
   const q = new URLSearchParams(location.search);
   if (q.get("connected") || q.get("connect_error")) {
     const ok = q.get("connected"), err = q.get("connect_error"), nm = q.get("name");
