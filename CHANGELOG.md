@@ -4,6 +4,11 @@ All notable changes to **CLIPPER** are documented in this file.
 
 ## [1.0.0] - 2026-12-21
 
+### Changed
+- **Local-First Mode (No Login / Sign-Up):** Removed sign-in, sign-up, and lock-screen gating for local use — opening the app goes straight into the dashboard
+- **API Keys & Plugin Connectors Kept:** AI provider keys (**Settings → AI**), connected social apps (YouTube, Instagram, TikTok), and Telegram bot controller remain fully active
+- **Updated Screenshots:** Replaced lock-screen screenshot with the live unlocked dark-mode studio dashboard (`screenshots/dashboard.png`)
+
 ### Added
 - **Initial CLIPPER release** based on PeakCut (MIT License)
 - **AI Clip Pipeline:** Automatic transcription, viral moment detection, hook/title generation, and 9:16 vertical rendering with word-by-word captions

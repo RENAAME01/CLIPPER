@@ -2694,7 +2694,7 @@ function drawUsage() {
 // With sign-in off there is no profile or password to manage. The AI section is for whoever runs the server.
 const setTabs = () => [
   ...(S.status.user?.is_admin ? [["ai", "AI", "bolt", "Your AI service, model and key"]] : []),
-  ...(S.status.accounts === false ? [["security", "Security", "lock", "2FA Authenticator & refresh lock"]] : [["profile", "Profile", "user", "Your name, email and how you sign in"],
+  ...(S.status.accounts === false ? [] : [["profile", "Profile", "user", "Your name, email and how you sign in"],
                                           ["security", "Security", "lock", "Password, 2FA and signing out"]]),
   ["apps", "Connected apps", "plug", "Where your clips get posted"],
   ...(S.status.user?.is_admin ? [["storage", "Storage", "folder", "Where videos and clips are kept"]] : [])];
@@ -3550,6 +3550,8 @@ document.addEventListener("change", async e => {
 let _studioUnlocked = false;
 
 function checkStudioLock() {
+  // Local-first mode: no login/signup/lock gate.
+  if (S.status?.accounts === false) return false;
   const t = S.status?.totp;
   if (t && (t.enabled || t.lock_on_refresh)) {
     if (!_studioUnlocked) {

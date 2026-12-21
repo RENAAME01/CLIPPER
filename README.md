@@ -8,9 +8,9 @@ AI-powered video clipping studio that turns long videos and live streams into ca
 
 ## Screenshots
 
-| Landing Page | TOTP Security Lock |
+| Dashboard | Landing Page |
 | :---: | :---: |
-| ![CLIPPER Landing Page](screenshots/landing.png) | ![CLIPPER TOTP Lock](screenshots/totp-lock.png) |
+| ![CLIPPER Dashboard](screenshots/dashboard.png) | ![CLIPPER Landing Page](screenshots/landing.png) |
 
 ## Features
 
@@ -19,7 +19,7 @@ AI-powered video clipping studio that turns long videos and live streams into ca
 - **Dubbing Module** (`studio/dub.py`) — Multi-language audio dubbing workflow
 - **2D / 3D Animator Pipeline** (`studio/animator/`) — Built-in style-driven story generation and audio mixing tools
 - **Telegram Bot Controller** (`studio/telegram_bot.py`) — Control clipping jobs and get notifications remotely from Telegram
-- **TOTP 2FA Lock** (`studio/totp.py`) — Authenticator-app 6-digit security gate to protect your studio
+- **Zero Login / Local-First** — Opens straight into the dashboard with no sign-in, sign-up, or lock screen (while keeping all API key settings and plugin connectors active)
 - **Multi-Provider AI** — Supports Gemini, OpenAI, Grok (xAI), Groq, OpenRouter, Claude, Ollama (local), or any OpenAI-compatible API
 - **Creator Workspaces & Auto-Posting** — Per-creator channels, rules, and connected publishing to YouTube, Instagram, and TikTok
 - **Local-First Speech-to-Text** — Audio transcription runs on your own machine (model downloads automatically on first start)
@@ -49,8 +49,8 @@ CLIPPER/
 │   ├── gate.html           # Password / TOTP lock screen
 │   └── brand/              # Logos & icons
 ├── screenshots/
-│   ├── landing.png
-│   └── totp-lock.png
+│   ├── dashboard.png
+│   └── landing.png
 ├── tests/                  # Automated test suite
 ├── deploy/                 # Docker / reverse proxy deployment configs
 ├── .env.example            # Documented environment variable template

@@ -122,16 +122,17 @@ class Gate:
                         raise HTTPException(413, "That request is too large.")
                 return m
 
-        gate_active = bool(config.GATE_PASSWORD) or totp.is_enabled()
-        if gate_active:
-            exempt = path in ("/", "/gate", "/favicon.ico", "/healthz", "/privacy", "/terms", "/acceptable-use") or path.startswith(("/brand/", "/assets/", "/oauth/", "/api/gate", "/pub/"))
-            token = req.cookies.get("peakcut_gate", "")
-            gate_key = config.GATE_PASSWORD or "peakcut_totp_gate"
-            expected = hashlib.sha256(f"peakcut_gate:{gate_key}".encode()).hexdigest()
-            if not exempt and not hmac.compare_digest(token, expected):
-                if path.startswith("/api/"):
-                    return await deny(401, "Password required.")
-                return await deny(303, "", redirect=f"/gate?next={quote(path)}")
+        if config.ACCOUNTS:
+            gate_active = bool(config.GATE_PASSWORD) or totp.is_enabled()
+            if gate_active:
+                exempt = path in ("/", "/gate", "/favicon.ico", "/healthz", "/privacy", "/terms", "/acceptable-use") or path.startswith(("/brand/", "/assets/", "/oauth/", "/api/gate", "/pub/"))
+                token = req.cookies.get("peakcut_gate", "")
+                gate_key = config.GATE_PASSWORD or "peakcut_totp_gate"
+                expected = hashlib.sha256(f"peakcut_gate:{gate_key}".encode()).hexdigest()
+                if not exempt and not hmac.compare_digest(token, expected):
+                    if path.startswith("/api/"):
+                        return await deny(401, "Password required.")
+                    return await deny(303, "", redirect=f"/gate?next={quote(path)}")
 
         is_open = path in PAGES or any(path.startswith(p) for p in OPEN)
         admin_area = path == "/admin" or path.startswith(("/admin/", "/api/admin/"))
@@ -141,14 +142,13 @@ class Gate:
             user = user[1] if user and time.time() - user[0] < auth.SESS_FOR else (
                 await run_in_threadpool(auth.user_for, cookie, admin_area) if cookie else None)
         else:
-            # No sign-in: whoever opens the page is the owner. Because nothing else stands in the way, the page
-            # must have been asked for by its real address (a number, "localhost", or the address in settings),
-            # so another website cannot reach it through a made-up name that points at this machine.
+            # Local-first mode (no sign-in, no sign-up, no lock gate): whoever opens the app is the owner.
+            # API key settings and plugin connectors (YouTube, Instagram, TikTok, Telegram) remain active.
             if not _own_address(req.headers.get("host", "")):
-                return await deny(403, "Open PeakCut by its own address.")
-            if path == "/" or path == "/reset" or path.startswith("/auth/"):
+                return await deny(403, "Open CLIPPER by its own address.")
+            if path in ("/", "/login", "/signup", "/reset", "/gate") or path.startswith("/auth/"):
                 return await deny(303, "", redirect="/app")
-            if path.startswith("/api/auth/") and not path.startswith(("/api/auth/me", "/api/auth/totp")):
+            if path.startswith("/api/auth/") and not path.startswith("/api/auth/me"):
                 return await deny(404, "Not Found")
             user = auth._local or await run_in_threadpool(auth.local_user)
         if admin_area:
