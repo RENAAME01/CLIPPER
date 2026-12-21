@@ -1,0 +1,33 @@
+<svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="peakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="cutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#06b6d4" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <!-- Background Card -->
+  <rect width="220" height="220" rx="56" fill="url(#bgGrad)"/>
+  <rect x="2" y="2" width="216" height="216" rx="54" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  
+  <!-- Modern Peak Blade Left -->
+  <path d="M54 156L110 46L134 94L86 168L54 156Z" fill="url(#peakGrad)" filter="url(#glow)"/>
+  
+  <!-- Modern Cut Blade Right (Yellow Accent) -->
+  <path d="M166 156L110 46L132 46L176 136L166 156Z" fill="url(#cutGrad)"/>
+  
+  <!-- Dynamic Center Notch / Scissor intersection -->
+  <path d="M110 46L86 168L126 142L166 156L134 94L110 46Z" fill="#ffffff" fill-opacity="0.12"/>
+  <circle cx="110" cy="148" r="8" fill="#facc15"/>
+</svg>
