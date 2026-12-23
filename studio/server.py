@@ -1009,7 +1009,6 @@ def job_frame(jid: str, cid: str = "", t: float = 0.0):
     src = None
     seek_t = 0.0
 
-    # 1. Live stream clip source (clips/{cid}.src.ts)
     if clip and clip.get("src") and Path(clip["src"]).is_file():
         src = Path(clip["src"])
         offset = float(clip.get("src_offset", 0.0))
@@ -1018,7 +1017,6 @@ def job_frame(jid: str, cid: str = "", t: float = 0.0):
         elif clip.get("start") is not None:
             mid = clip["start"] + (clip["end"] - clip["start"]) / 2.0
             seek_t = max(0.0, mid - offset)
-    # 2. Main video source file
     elif job.get("source_path") and Path(job["source_path"]).is_file():
         src = Path(job["source_path"])
         if t > 0:
@@ -1031,7 +1029,6 @@ def job_frame(jid: str, cid: str = "", t: float = 0.0):
             seek_t = t
         elif clip:
             seek_t = clip["start"] + (clip["end"] - clip["start"]) / 2.0
-    # 3. Intermediate cut file or clip file
     elif clip and clip.get("cut_file") and (Path(job["dir"]) / "clips" / clip["cut_file"]).is_file():
         src = Path(job["dir"]) / "clips" / clip["cut_file"]
         seek_t = max(0.0, t - clip.get("start", 0.0)) if t > 0 else 1.0

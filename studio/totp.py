@@ -77,7 +77,7 @@ def verify_totp(secret: str, code: str, window: int = 1) -> bool:
 
 
 def get_qr_data_uri(secret: str, issuer: str = "CLIPPER", user: str = "Admin") -> str:
-    """Generate high-contrast QR code as PNG data URI for scanning in Google Authenticator."""
+    """Return a PNG data URI QR code for authenticator apps."""
     uri = f"otpauth://totp/{issuer}:{user}?secret={secret}&issuer={issuer}&algorithm=SHA1&digits=6&period=30"
     qr = qrcode.QRCode(box_size=6, border=2)
     qr.add_data(uri)
@@ -143,18 +143,16 @@ def set_lock_on_refresh(enabled: bool):
 
 
 def verify(input_str: str) -> bool:
-    """Verify input against 6-digit Authenticator TOTP or custom master password."""
+    """Verify a 6-digit TOTP code or configured master password."""
     val = str(input_str or "").strip()
     if not val:
         return False
 
-    # 1. TOTP Authenticator code check (Primary)
     conf = _load()
     secret = conf.get("secret")
     if secret and verify_totp(secret, val):
         return True
 
-    # 2. Master password check (only if explicitly configured)
     if config.GATE_PASSWORD and hmac.compare_digest(val, config.GATE_PASSWORD):
         return True
 

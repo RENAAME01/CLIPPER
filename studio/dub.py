@@ -1,4 +1,4 @@
-"""AI Voice Dubbing: translate and voice foreign audio dialogue into English using neural TTS."""
+"""Voice dubbing via edge-tts aligned to clip timestamps."""
 import asyncio
 import os
 import subprocess
@@ -6,9 +6,9 @@ from pathlib import Path
 import edge_tts
 
 VOICES = {
-    "en": "en-US-ChristopherNeural",   # Crisp, natural energetic male English voice
-    "en-female": "en-US-JennyNeural",   # Natural female English voice
-    "hi": "hi-IN-MadhurNeural",        # Natural Hindi male voice
+    "en": "en-US-ChristopherNeural",
+    "en-female": "en-US-JennyNeural",
+    "hi": "hi-IN-MadhurNeural",
 }
 
 

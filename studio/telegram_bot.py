@@ -1,11 +1,7 @@
-"""Complete CLIPPER Studio Remote Control via Telegram Bot.
+"""Telegram bot remote controller for CLIPPER.
 
-Interactive Confirmation Workflow:
-- Nothing starts automatically: AI creates the Plan & Clipping Options first.
-- The user reviews the configuration on Telegram.
-- The user can adjust any parameter or tap [CONFIRM & START].
-- Once confirmed, background rendering starts and final MP4 videos are delivered directly to Telegram
-  with 1-click publishing buttons to YouTube Shorts and Instagram Reels.
+Jobs require explicit confirmation in Telegram before rendering starts; finished MP4s are sent
+back to chat with publish/schedule actions.
 """
 import json
 import os
@@ -38,15 +34,14 @@ DEFAULT_USER_CONFIG = {
     "max_clips": 6,
     "min_len": 15,
     "max_len": 60,
-    "post_target": "none",  # Always manual approval first! Never auto-post without review.
+    "post_target": "none",  # never auto-post without manual confirmation
 }
 
-# Storage for pending plans awaiting user review & confirmation
-_VIDEO_PLANS: dict = {}      # ref -> dict (url, title, options)
-_AWAITING_SCHEDULE_TIME: dict = {}  # chat_id -> {"platform": str, "job_id": str, "clip_id": str}
-_AWAITING_CUSTOM_TITLE: dict = {}   # chat_id -> ref
-_AWAITING_CLIP_HOOK: dict = {}      # chat_id -> {"jid": str, "cid": str}
-_CLIP_EDITS: dict = {}              # f"{jid}:{cid}" -> dict of pending adjustments
+_VIDEO_PLANS: dict = {}
+_AWAITING_SCHEDULE_TIME: dict = {}
+_AWAITING_CUSTOM_TITLE: dict = {}
+_AWAITING_CLIP_HOOK: dict = {}
+_CLIP_EDITS: dict = {}
 
 
 def _load_settings() -> dict:
