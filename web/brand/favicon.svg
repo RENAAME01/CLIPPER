@@ -17,17 +17,10 @@
       <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#06b6d4" flood-opacity="0.45"/>
     </filter>
   </defs>
-  <!-- Background Card -->
   <rect width="220" height="220" rx="56" fill="url(#bgGrad)"/>
   <rect x="2" y="2" width="216" height="216" rx="54" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
-  
-  <!-- Modern Peak Blade Left -->
   <path d="M54 156L110 46L134 94L86 168L54 156Z" fill="url(#peakGrad)" filter="url(#glow)"/>
-  
-  <!-- Modern Cut Blade Right (Yellow Accent) -->
   <path d="M166 156L110 46L132 46L176 136L166 156Z" fill="url(#cutGrad)"/>
-  
-  <!-- Dynamic Center Notch / Scissor intersection -->
   <path d="M110 46L86 168L126 142L166 156L134 94L110 46Z" fill="#ffffff" fill-opacity="0.12"/>
   <circle cx="110" cy="148" r="8" fill="#facc15"/>
 </svg>

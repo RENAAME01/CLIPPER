@@ -348,7 +348,6 @@ def _yt_token(acc) -> str:
 def youtube_upload(acc, path: Path, title: str, description: str, tags: list, privacy: str, category_id: str = "24"):
     token = _yt_token(acc)
 
-    # 1. Title formatting: ensure #Shorts is in the title for Shorts Feed algorithm push
     clean_title = re.sub(r"[<>]", "", title).strip()
     if "#shorts" not in clean_title.lower():
         if len(clean_title) <= 90:
@@ -356,12 +355,10 @@ def youtube_upload(acc, path: Path, title: str, description: str, tags: list, pr
         else:
             clean_title = f"{clean_title[:88]} #Shorts"
 
-    # 2. Description formatting
     clean_desc = re.sub(r"[<>]", "", description).strip()
     if "#shorts" not in clean_desc.lower():
         clean_desc = f"{clean_desc}\n\n#Shorts #YouTubeShorts #Trending #Viral" if clean_desc else "#Shorts #YouTubeShorts #Trending #Viral"
 
-    # 3. Tags optimization
     short_tags = ["Shorts", "YouTubeShorts", "Trending", "Viral"]
     all_tags = []
     for t in (tags or []) + short_tags:
@@ -369,7 +366,7 @@ def youtube_upload(acc, path: Path, title: str, description: str, tags: list, pr
         if t_clean and t_clean not in all_tags:
             all_tags.append(t_clean)
 
-    # 4. Smart Category (24 = Entertainment, 23 = Comedy, 20 = Gaming, 22 = People & Blogs)
+    # 24 = Entertainment, 23 = Comedy, 20 = Gaming, 22 = People & Blogs
     cat_id = str(category_id or "24")
 
     meta = {

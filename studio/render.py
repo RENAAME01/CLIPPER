@@ -434,7 +434,7 @@ def _render_in(work: Path, src: Path, out_dir: Path, name: str, start, end, layo
         encoders.append(("qsv", ["nv12", "-c:v", "h264_qsv", "-global_quality", "25", "-preset", "fast"]))
     encoders.append(("x264", ["yuv420p", "-c:v", "libx264", "-crf", "23", "-preset", "veryfast"]))
 
-    # 1. Pehle video cut ho jaye (9:16 vertical layout + audio normalization)
+    # Cut 9:16 layout and normalize audio first
     fc_cut = _filter(layout, fg_h, corner=corner, face_box=face_box) + "[v0]null[v]"
     if dub_audio and Path(dub_audio).is_file():
         fc_cut_full = fc_cut + ";[0:a]volume=0.15[bg];[1:a]volume=1.0[dub];[bg][dub]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
@@ -460,7 +460,7 @@ def _render_in(work: Path, src: Path, out_dir: Path, name: str, start, end, layo
     else:
         raise RuntimeError(f"Video cut failed: {err}")
 
-    # 2. Phir caption add karne wala kaam alag se separately last me ho jaye (agar captions enabled hain)
+    # Burn ASS captions in a separate pass when enabled
     if ass.strip():
         (work / f"{name}.ass").write_text(ass, encoding="utf-8")
         (work / "f").mkdir(exist_ok=True)
