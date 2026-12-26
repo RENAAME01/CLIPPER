@@ -202,7 +202,7 @@ footer.site .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wr
     <div class="wrap">
       <p class="kicker reveal" style="color:var(--brand)">About CLIPPER</p>
       <h2 class="reveal">Built to run locally. <span>No subscriptions, no watermarks.</span></h2>
-      <p class="sub reveal">Forked from MIT-licensed PeakCut and maintained by Karan, CLIPPER is a self-hosted studio backed by FastAPI, ffmpeg, and local speech transcription. Your footage and finished clips stay on your own disk.</p>
+      <p class="sub reveal">Forked from MIT-licensed CLIPPER and maintained by Karan, CLIPPER is a self-hosted studio backed by FastAPI, ffmpeg, and local speech transcription. Your footage and finished clips stay on your own disk.</p>
 
       <div class="trio reveal">
         <div>
@@ -356,10 +356,10 @@ python -m studio.server</pre>
             <tr><th>Variable</th><th>Purpose</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>PEAKCUT_AI_PROVIDER</code></td><td>AI service: <code>gemini</code>, <code>openai</code>, <code>groq</code>, <code>xai</code>, <code>openrouter</code>, <code>anthropic</code>, <code>ollama</code>, or <code>custom</code></td></tr>
-            <tr><td><code>PEAKCUT_AI_KEY</code></td><td>API key for your chosen AI provider</td></tr>
-            <tr><td><code>PEAKCUT_AI_MODELS</code></td><td>Comma-separated model IDs tried in fallback order</td></tr>
-            <tr><td><code>PEAKCUT_ACCOUNTS</code></td><td>Keep <code>0</code> for local no-login mode; set <code>1</code> for multi-user servers</td></tr>
+            <tr><td><code>CLIPPER_AI_PROVIDER</code></td><td>AI service: <code>gemini</code>, <code>openai</code>, <code>groq</code>, <code>xai</code>, <code>openrouter</code>, <code>anthropic</code>, <code>ollama</code>, or <code>custom</code></td></tr>
+            <tr><td><code>CLIPPER_AI_KEY</code></td><td>API key for your chosen AI provider</td></tr>
+            <tr><td><code>CLIPPER_AI_MODELS</code></td><td>Comma-separated model IDs tried in fallback order</td></tr>
+            <tr><td><code>CLIPPER_ACCOUNTS</code></td><td>Keep <code>0</code> for local no-login mode; set <code>1</code> for multi-user servers</td></tr>
             <tr><td><code>TELEGRAM_BOT_TOKEN</code></td><td>Optional Telegram bot token for remote job control &amp; clip delivery</td></tr>
             <tr><td><code>GOOGLE_CLIENT_ID</code></td><td>Optional Google OAuth credentials for YouTube Shorts uploading</td></tr>
           </tbody>
@@ -391,7 +391,7 @@ python -m studio.server</pre>
     <div class="fgrid">
       <div class="fbrand">
         <a href="/" aria-label="CLIPPER home"><img src="/brand/logo-light.svg" alt="CLIPPER" width="120" height="30"></a>
-        <p>Self-hosted video clipping studio for YouTube, Twitch, Kick, and local videos. Built on PeakCut (MIT) and maintained by Karan.</p>
+        <p>Self-hosted video clipping studio for YouTube, Twitch, Kick, and local videos. Built on CLIPPER (MIT) and maintained by Karan.</p>
       </div>
       <div>
         <h4>Guide</h4>

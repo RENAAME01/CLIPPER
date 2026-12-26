@@ -71,7 +71,7 @@ def _get_token() -> str:
                     return tok
         except Exception:
             pass
-    token = config.env("TELEGRAM_BOT_TOKEN") or config.env("PEAKCUT_TELEGRAM_TOKEN")
+    token = config.env("TELEGRAM_BOT_TOKEN") or config.env("CLIPPER_TELEGRAM_TOKEN")
     return token.strip() if token else ""
 
 
@@ -107,7 +107,7 @@ def _token_source() -> str:
                     return "gui"
         except Exception:
             pass
-    if config.env("TELEGRAM_BOT_TOKEN") or config.env("PEAKCUT_TELEGRAM_TOKEN"):
+    if config.env("TELEGRAM_BOT_TOKEN") or config.env("CLIPPER_TELEGRAM_TOKEN"):
         return "env"
     return ""
 

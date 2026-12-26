@@ -4,7 +4,7 @@ Self-hosted video clipping tool that turns long videos and live streams into cap
 
 - **Repo:** [github.com/RENAAME01/CLIPPER](https://github.com/RENAAME01/CLIPPER)
 - **Version:** `v2.0.0` ([CHANGELOG.md](CHANGELOG.md))
-- **License:** [MIT](LICENSE) — forked from [PeakCut](https://github.com/haziqahmedqasmi/PeakCut)
+- **License:** [MIT](LICENSE) — forked from [CLIPPER](https://github.com/haziqahmedqasmi/CLIPPER)
 
 ## Screenshots
 
@@ -20,7 +20,7 @@ Self-hosted video clipping tool that turns long videos and live streams into cap
 - **Live stream clipping** — Records active streams into a rolling buffer and cuts clips on the fly from loudness, chat activity, and transcript triggers.
 - **Voice dubbing** (`studio/dub.py`) — Multi-language TTS dubbing via `edge-tts` mixed over ducked original audio.
 - **Telegram bot** (`studio/telegram_bot.py`) — Queue jobs, tweak render options, receive finished MP4s, and trigger posts from Telegram.
-- **Local-first by default** — Opens straight into the dashboard with no login screen (`PEAKCUT_ACCOUNTS=0`). Multi-user auth, TOTP 2FA, and social connectors (YouTube, Instagram, TikTok) are built in if you deploy it on a server.
+- **Local-first by default** — Opens straight into the dashboard with no login screen (`CLIPPER_ACCOUNTS=0`). Multi-user auth, TOTP 2FA, and social connectors (YouTube, Instagram, TikTok) are built in if you deploy it on a server.
 - **Bring your own model** — Works with Gemini, OpenAI, xAI, Groq, OpenRouter, Anthropic, Ollama, or any OpenAI-compatible endpoint. Without an API key, it falls back to audio loudness.
 - **No frontend build step** — Plain HTML, CSS, and JS served directly by FastAPI. Speech-to-text runs locally (`sherpa-onnx` / `faster-whisper`).
 
@@ -71,7 +71,7 @@ Open **http://127.0.0.1:8765**. On first launch, the speech model (~480 MB) down
 
 ## AI Providers
 
-| `PEAKCUT_AI_PROVIDER` | Service | Key / Endpoint |
+| `CLIPPER_AI_PROVIDER` | Service | Key / Endpoint |
 | --- | --- | --- |
 | `gemini` | Google Gemini | https://aistudio.google.com/apikey |
 | `openai` | OpenAI | https://platform.openai.com/api-keys |
@@ -80,7 +80,7 @@ Open **http://127.0.0.1:8765**. On first launch, the speech model (~480 MB) down
 | `openrouter` | OpenRouter | https://openrouter.ai/keys |
 | `anthropic` | Claude | https://console.anthropic.com |
 | `ollama` | Local Ollama (no key) | https://ollama.com |
-| `custom` | OpenAI-compatible | Set `PEAKCUT_AI_BASE_URL` |
+| `custom` | OpenAI-compatible | Set `CLIPPER_AI_BASE_URL` |
 
 ## Common Env Vars
 
@@ -88,11 +88,11 @@ See [`.env.example`](.env.example) for the full list.
 
 | Variable | Purpose |
 | --- | --- |
-| `PEAKCUT_AI_PROVIDER` | AI provider (`gemini`, `openai`, `groq`, `ollama`, etc.) |
-| `PEAKCUT_AI_MODELS` | Comma-separated model IDs tried in order |
-| `PEAKCUT_AI_KEY` | AI API key |
-| `PEAKCUT_ACCOUNTS` | Set `1` to enable multi-user login on public servers |
-| `PEAKCUT_PASSWORD` | Optional studio gate password |
+| `CLIPPER_AI_PROVIDER` | AI provider (`gemini`, `openai`, `groq`, `ollama`, etc.) |
+| `CLIPPER_AI_MODELS` | Comma-separated model IDs tried in order |
+| `CLIPPER_AI_KEY` | AI API key |
+| `CLIPPER_ACCOUNTS` | Set `1` to enable multi-user login on public servers |
+| `CLIPPER_PASSWORD` | Optional studio gate password |
 | `TELEGRAM_BOT_TOKEN` | Telegram bot token for remote control |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth & YouTube Shorts upload |
 
@@ -104,4 +104,4 @@ python tests/run.py
 
 ## Credits
 
-MIT License. Built on [PeakCut](https://github.com/haziqahmedqasmi/PeakCut). Maintained by **Karan**.
+MIT License. Built on [CLIPPER](https://github.com/haziqahmedqasmi/CLIPPER). Maintained by **Karan**.

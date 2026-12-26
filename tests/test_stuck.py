@@ -1,7 +1,7 @@
 """Two things people hit: captions in another language drawn on top of each other, and one clip that hangs
 keeping the whole video "in progress". Runs against the code directly, with its own empty data folder."""
 import os, re, sys, tempfile, threading, time
-os.environ["PEAKCUT_DATA"] = tempfile.mkdtemp(prefix="pc-stuck-"); os.environ["DATABASE_URL"] = ""; os.environ["PEAKCUT_CLIP_MINUTES"] = "0.03"
+os.environ["CLIPPER_DATA"] = tempfile.mkdtemp(prefix="pc-stuck-"); os.environ["DATABASE_URL"] = ""; os.environ["CLIPPER_CLIP_MINUTES"] = "0.03"
 sys.path.insert(0, ".")
 from concurrent.futures import ThreadPoolExecutor
 from studio import brain, jobs, render, roman
@@ -61,7 +61,7 @@ brain.fix_caption_words(ws("जो उसको लगा"), "", "hi")
 check("a Hindi video's captions get it", "Hinglish" in seen[-1], True)
 
 # ---- one clip that hangs
-job = {"id": "job-12345678", "dir": os.environ["PEAKCUT_DATA"], "creator": None, "user": "u_test01", "clips": []}
+job = {"id": "job-12345678", "dir": os.environ["CLIPPER_DATA"], "creator": None, "user": "u_test01", "clips": []}
 jobs.save = lambda j: None
 clips = [{"id": f"clip0{i}", "status": "rendering", "title": f"Clip {i}"} for i in range(1, 5)]
 began, release = {}, threading.Event()
@@ -123,5 +123,5 @@ clean_opts = jobs.clean_options({"caption_mode": "both", "custom_title": "MY CUS
 check("clean_options preserves caption_mode, custom_title, and dub_audio", clean_opts["caption_mode"] == "both" and clean_opts["custom_title"] == "MY CUSTOM HEADER" and clean_opts["dub_audio"] is True)
 
 print("ALL PASSED" if not fails else f"{len(fails)} failed")
-import shutil; shutil.rmtree(os.environ["PEAKCUT_DATA"], ignore_errors=True)
+import shutil; shutil.rmtree(os.environ["CLIPPER_DATA"], ignore_errors=True)
 sys.exit(1 if fails else 0)

@@ -45,7 +45,7 @@ def gate_token() -> str:
             _save(conf)
     if conf.get("secret"):
         key = f"{key}:{conf['secret']}"
-    return hashlib.sha256(f"peakcut_gate:{key}".encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"clipper_gate:{key}".encode("utf-8")).hexdigest()
 
 
 def generate_secret() -> str:

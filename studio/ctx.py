@@ -8,8 +8,8 @@ import collections
 import contextlib
 import contextvars
 
-_uid = contextvars.ContextVar("peakcut_uid", default=None)
-_ai_key = contextvars.ContextVar("peakcut_ai_key", default=None)
+_uid = contextvars.ContextVar("clipper_uid", default=None)
+_ai_key = contextvars.ContextVar("clipper_ai_key", default=None)
 
 
 class NoUser(RuntimeError):
